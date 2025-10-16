@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emotional</title>
+    <style>
+      /* Reset & Base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f5f5;
+      }
+
+      /* Navigation Bar */
+      nav {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .logo-container {
+        padding: 15px 30px;
+      }
+      .logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background-color: #babab0;
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        flex: 1;
+        justify-content: space-around;
+      }
+      .nav-links li {
+        flex: 1;
+      }
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.3rem;
+        font-weight: 500;
+        padding: 35px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+      .nav-links a:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        transform: scale(1.05);
+      }
+
+      /* Header Section */
+      .header {
+        width: 1200px;
+        margin: 50px auto 0;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .header-image {
+        width: 100%;
+        height: 400px;
+        background-image: url("infoimg/emotional_main.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .header-image::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+      }
+      .header-title {
+        position: relative;
+        z-index: 1;
+        font-size: 3rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #ffffff;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Info Section */
+      .info-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: white;
+        padding: 60px;
+        width: 1200px;
+        margin: 40px auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .info-text {
+        flex: 1;
+        margin-right: 40px;
+      }
+      .info-text h2 {
+        font-size: 3rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #867773;
+        margin-bottom: 20px;
+      }
+      .info-text ol {
+        padding-left: 30px;
+      }
+      .info-text ol li {
+        font-size: 1.5rem;
+        color: #867773;
+        font-family: 'Droid Sans';
+        line-height: 1.8;
+        text-align: justify;
+      }
+      .info-text ol li a {
+        text-decoration: none !important;
+        color: #867773 !important;
+        transition: color 0.3s !important;
+      }
+
+      .info-text ol li a:hover {
+        color: #333 !important;
+      }
+
+      .info-image img {
+        width: 500px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      #intelligence,
+      #sign,
+      #practice {
+        display: flex; /*Horizontal row for children in human */
+        align-items: center;
+        justify-content: space-between;
+        background-color: white;
+        padding: 60px;
+        width: 1200px;
+        margin: 40px auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      #intelligence .info-image,
+      #sign .info-image,
+      #practice .info-image {
+        flex: 1;
+        margin-right: 40px;
+      }
+      #intelligence .info-image img,
+      #sign .info-image img,
+      #practice .info-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+      #intelligence .info-text,
+      #sign .info-text,
+      #practice .info-text {
+        flex: 2;
+      }
+      #intelligence h3,
+      #sign h3,
+      #practice h3 {
+        font-size: 2.8rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #867773;
+        margin-bottom: 30px;
+      }
+      #intelligence p,
+      #intelligence ol li,
+      #sign ul li,
+      #infor p,
+      #sign p,
+      #practice ol li,
+      #practice p {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        font-family: 'Droid Sans';
+        color: #867773;
+        margin-bottom: 15px;
+      }
+      #sign ul {
+        padding-left: 20px;
+        list-style-type: disc;
+      }
+      #intelligence,
+      #practice ol {
+        list-style-type: decimal;
+        padding-left: 20px;
+      }
+
+      /* Toggle Button */
+      .toggle-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 10px 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease,
+          box-shadow 0.2s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .toggle-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+      /* Previous and Next buttons */
+      .prev-btn,
+      .next-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+      .prev-btn:hover,
+      .next-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+
+      /* Quiz Form Area */
+      #quizContent {
+        background-color: #faf9f6;
+        border-radius: 15px;
+        padding: 20px 30px;
+        margin-top: 20px;
+        border: 1px solid #e0d8cc;
+      }
+
+      /* Question text and answer options */
+      .quiz-question p {
+        font-weight: 600;
+        color: #867773;
+        margin-bottom: 10px;
+      }
+
+      .quiz-question label {
+        display: block;
+        margin-bottom: 6px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .quiz-question label:hover {
+        color: #5f514d;
+      }
+
+      /* Correct / Incorrect highlights */
+      .quiz-question.correct {
+        background-color: #f1f8f2;
+        border-left: 6px solid #7cb342;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .quiz-question.incorrect {
+        background-color: #fff1f1;
+        border-left: 6px solid #e53935;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      /* Submit button */
+      .submit-btn {
+        background: #b8afa0;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+      /* Retake Button Styling */
+      .retake-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .retake-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        padding: 60px 40px 40px;
+        margin-top: 80px;
+        border-radius: 40px 40px 0 0;
+      }
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .footer-section h3 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        font-family: "Droid Serif", Georgia, serif;
+      }
+      .footer-ref-container {
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+      }
+      .footer-logo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #babab0;
+        flex-shrink: 0;
+      }
+      .footer-links ul {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin: 12px 0;
+        position: relative;
+        padding-left: 25px;
+      }
+      .footer-links li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #ffffff;
+        font-size: 1.3em;
+      }
+      .footer-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+      }
+      .footer-links a:hover {
+        color: #333;
+      }
+      .footer-address {
+        text-align: center;
+        margin: 30px 0;
+      }
+      .footer-address h2 {
+        font-size: 1.3rem;
+        font-weight: normal;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        padding-top: 20px;
+        margin-top: 20px;
+      }
+      .footer-bottom a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+      .footer-bottom a:hover {
+        color: #333;
+      }
+
+      /* Responsive */
+      @media (max-width: 1200px) {
+        .header,
+        .info-section {
+          width: 95%;
+        }
+        .info-image img {
+          width: 100%;
+          height: auto;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          flex-direction: column;
+        }
+        .nav-links a {
+          border-left: none;
+          border-top: 1px solid rgba(255, 255, 255, 0.2);
+          padding: 20px;
+        }
+        .header-title {
+          font-size: 2rem;
+        }
+        .info-section {
+          flex-direction: column;
+          padding: 40px 30px;
+        }
+        .info-text {
+          margin-right: 0;
+          margin-bottom: 30px;
+        }
+        .info-text h2 {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 1200px) {
+        #intelligence,
+        #sign,
+        #practice {
+          width: 95%;
+          flex-wrap: wrap; /* allow wrapping */
+        }
+        #intelligence .info-image img,
+        #sign .info-image img,
+        #practice .info-image img,
+        #tips .info-image img {
+          width: 100%;
+          height: auto;
+        }
+      }
+      @media (max-width: 768px) {
+        #intelligence,
+        #sign,
+        #practice {
+          flex-direction: column; /* stack vertically on small screens */
+          align-items: center;
+        }
+        #intelligence .info-text,
+        #sign .info-text,
+        #practice .info-text {
+          margin-right: 0;
+        }
+        #intelligence .info-image,
+        #sign .info-image,
+        #practice .info-image {
+          margin-bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="logo-container">
+        <img src="logo-2.png" alt="Logo" class="logo" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header">
+      <div class="header-image">
+        <span class="header-title"
+          >Emotional Intelligence & Self-Awareness</span
+        >
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section" id="infor">
+      <div class="info-text">
+        <h2>Emotional Intelligence (EQ) & Self-Awareness</h2>
+        <p>
+          Emotional Intelligence (EQ) is the essential ability to perceive,
+          understand, and manage emotions—both your own and those of others.
+        </p>
+        <p>
+          Many experts believe EQ is even more important than IQ for success in
+          life, as it prepares you for the "real world" of relationships, work,
+          and communication.
+        </p>
+        <ol>
+          <li><a href="#intelligence">What is Emotional Intelligence?</a></li>
+          <li>
+            <a href="#sign">Signs of High EQ (Self-Awareness in Action)</a>
+          </li>
+          <li>
+            <a href="#practice">How to Practice and Boost Your EQ</a>
+          </li>
+          <li><a href="learn.html#physical">Back to Info</a></li>
+        </ol>
+      </div>
+      <div class="info-image">
+        <img
+          src="infoimg/emotional_infor.jpg"
+          alt="Emotional Intelligence & Self-Awareness"
+        />
+      </div>
+    </section>
+    <br /><br />
+
+    <section id="intelligence" class="info-section">
+      <div class="info-image">
+        <img
+          src="infoimg/emotional_1.jpg"
+          alt="What is Emotional Intelligence"
+        />
+      </div>
+      <div class="info-text">
+        <h3>What is Emotional Intelligence?</h3>
+        <p>
+          EQ is made up of four key components, building from basic awareness to
+          complex management:
+        </p>
+        <ol>
+          <li>
+            <strong>Perceiving Emotions:</strong> Accurately identifying
+            emotions in yourself and others, often by noticing nonverbal
+            signalslike body language and facial expressions
+          </li>
+          <li>
+            <strong>Reasoning with Emotions: </strong>Using emotions to guide
+            your thinking and prioritize what you pay attention to
+          </li>
+          <li>
+            <strong>Understanding Emotions: </strong>Interpreting the wide
+            variety of meanings behind an emotion. For example, understanding if
+            someone is angry because of you or because of a bad day they had
+            elsewhere
+          </li>
+          <li>
+            <strong>Managing Emotions (The Highest Level): </strong>The ability
+            to effectively regulate your own emotions and respond appropriately
+            to the emotions of others
+          </li>
+        </ol>
+      </div>
+    </section>
+    <br />
+
+    <section id="sign" class="info-section">
+      <div class="info-text">
+        <h3>Signs of High EQ (Self-Awareness in Action)</h3>
+        <p>
+          Emotionally intelligent people are good at understanding both
+          themselves and the people around them. They demonstrate:
+        </p>
+        <ul>
+          <li>
+            <strong>Self-Awareness: </strong>Knowing your personal strengths,
+            limitations, and being able to clearly describe what you are feeling
+          </li>
+          <li>
+            <strong>Empathy: </strong>Being able to feel genuine concern for
+            others and put yourself in their shoes
+          </li>
+          <li>
+            <strong>Responsibility: </strong>Accepting responsibility for your
+            own mistakes and not blaming others
+          </li>
+          <li>
+            <strong>Self-Control: </strong>The ability to think before reacting,
+            especially in high-stress or emotional situations
+          </li>
+          <li>
+            <strong>Adaptability: </strong>Being able to let go of mistakes and
+            accept change gracefully
+          </li>
+        </ul>
+      </div>
+      <div class="info-image">
+        <img src="infoimg/emotional_2.jpg" alt="Signs of High EQ" />
+      </div>
+    </section>
+    <br />
+
+    <section id="practice" class="info-section">
+      <div class="info-image">
+        <img
+          src="infoimg/emotional_3.jpg"
+          alt="How to Practice and Boost Your EQ"
+        />
+      </div>
+      <div class="info-text">
+        <h3>How to Practice and Boost Your EQ</h3>
+        <p>
+          Emotional intelligence is a skill you can develop over time. Focus on
+          these simple steps:
+        </p>
+        <ol>
+          <li>
+            <strong>Listen Actively: </strong>Pay attention not just to what
+            people say, but to their body language and non-verbal cues
+          </li>
+          <li>
+            <strong>Practice Empathy: </strong>When someone is struggling, take
+            a moment to imagine how you would feel in their situation. This
+            builds a deeper understanding
+          </li>
+          <li>
+            <strong>Reflect on Yourself: </strong>Consider how your emotions
+            influence your own decisions and behaviors. Ask: "Why am I feeling
+            this way?"
+          </li>
+          <li>
+            <strong>Practice Social Skills: </strong>Work on accepting
+            criticism, being able to say "no" when necessary, and finding
+            solutions to problems that work for everyone involved
+          </li>
+        </ol>
+        <p>
+          Understanding emotions is the key to better relationships, improved
+          well-being, and stronger communication skills
+        </p>
+      </div>
+    </section>
+    <br />
+
+    <!-- Collapsible Quiz Section -->
+    <section
+      id="quiz"
+      class="info-section"
+      style="flex-direction: column; align-items: flex-start"
+    >
+      <h3
+        style="
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        Quick Quiz: Test Your Knowledge
+        <button id="toggleQuiz" class="toggle-btn">Take Quiz ▼</button>
+      </h3>
+
+      <div
+        id="quizContent"
+        style="
+          width: 100%;
+          overflow: hidden;
+          max-height: 0;
+          transition: max-height 0.5s ease-out;
+        "
+      >
+        <form
+          id="emotionalQuiz"
+          style="
+            width: 100%;
+            font-size: 1.2rem;
+            color: #867773;
+            margin-top: 20px;
+          "
+        >
+          <!-- Question 1 -->
+          <div class="quiz-question">
+            <p>
+              <strong>1. Components of EQ:</strong><br />
+              What is considered the "Highest Level" of Emotional Intelligence,
+              representing the ability to effectively regulate your own emotions
+              and respond appropriately to the emotions of others?
+            </p>
+            <label
+              ><input type="radio" name="q1" value="A" /> A) Perceiving Emotions </label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="B" /> B) Reasoning with
+              Emotions </label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="C" /> C) Understanding
+              Emotions </label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="D" /> D) Managing Emotions
+            </label>
+          </div>
+          <hr style="margin: 20px 0; border: 1px solid #ddd" />
+
+          <!-- Question 2 -->
+          <div class="quiz-question">
+            <p>
+              <strong>2. Signs of High EQ:</strong><br />
+              According to the content, which sign of high Emotional
+              Intelligence is defined by the ability to "think before reacting,"
+              especially in high-stress or emotional situations?
+            </p>
+            <label
+              ><input type="radio" name="q2" value="A" />A)
+              Self-Awareness</label
+            ><br />
+            <label><input type="radio" name="q2" value="B" /> B) Empathy </label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="C" /> C) Self-Control </label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="D" /> D) Responsibility
+            </label>
+          </div>
+          <hr style="margin: 20px 0; border: 1px solid #ddd" />
+
+          <!-- Question 3 -->
+          <div class="quiz-question">
+            <p>
+              <strong>3. Practice and Boost Your EQ:</strong><br />
+              When practicing the skill of "Listen Actively" to boost Emotional
+              Intelligence, what non-verbal element should you pay attention to
+              in addition to what people say?
+            </p>
+            <label
+              ><input type="radio" name="q3" value="A" /> A) The speaker's pitch
+              and volume </label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="B" /> B) Their body language </label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="C" /> C) The logical flow of
+              their argument </label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="D" /> D) The time of day the
+              conversation occurs</label
+            >
+          </div>
+
+          <button type="button" id="submitQuiz" class="submit-btn">
+            Submit Answers
+          </button>
+        </form>
+
+        <div
+          id="quizResult"
+          style="margin-top: 20px; font-weight: bold; font-size: 1.2rem"
+        ></div>
+      </div>
+    </section>
+    <!-- Navigation Buttons -->
+    <div
+      class="nav-buttons"
+      style="
+        width: 1200px;
+        margin: 40px auto;
+        display: flex;
+        justify-content: space-between;
+      "
+    >
+      <a href="stress.html" class="prev-btn">← Previous</a>
+      <a href="screentime.html" class="next-btn">Next →</a>
+    </div>
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section footer-links">
+          <h3>References</h3>
+          <div class="footer-ref-container">
+            <img src="logo-2.png" alt="Logo" class="footer-logo" />
+            <ul>
+              <li>
+                <a
+                  href="https://www.verywellmind.com/what-is-emotional-intelligence-2795423"
+                  target="_blank"
+                  >verywellmind for emotional Emotional Intelligence (EQ) &
+                  Self-Awareness
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-section footer-address">
+          <h2>461 Clementi Rd, Singapore 599491</h2>
+        </div>
+
+        <div class="footer-bottom">
+          <a href="#">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="#">©2025 TinyCoders</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const toggleBtn = document.getElementById("toggleQuiz");
+      const quizContent = document.getElementById("quizContent");
+      const quizForm = document.getElementById("emotionalQuiz");
+      const resultDiv = document.getElementById("quizResult");
+
+      // Create Retake button dynamically
+      const retakeBtn = document.createElement("button");
+      retakeBtn.textContent = "Retake Quiz";
+      retakeBtn.className = "retake-btn";
+      retakeBtn.style.display = "none";
+      quizContent.appendChild(retakeBtn);
+
+      let quizOpen = false;
+
+      toggleBtn.addEventListener("click", () => {
+        quizOpen = !quizOpen;
+        if (quizOpen) {
+          quizContent.style.maxHeight = quizContent.scrollHeight + "px";
+          toggleBtn.textContent = "Hide Quiz ▲";
+        } else {
+          quizContent.style.maxHeight = "0";
+          toggleBtn.textContent = "Take Quiz ▼";
+        }
+      });
+
+      // Handle Submit
+      document
+        .getElementById("submitQuiz")
+        .addEventListener("click", function () {
+          const answers = { q1: "D", q2: "C", q3: "B" };
+          let score = 0;
+          const total = Object.keys(answers).length;
+
+          // Clear previous highlights and messages
+          document.querySelectorAll(".quiz-question").forEach((q) => {
+            q.classList.remove("correct", "incorrect");
+            const oldAnswer = q.querySelector(".correct-answer");
+            if (oldAnswer) oldAnswer.remove();
+          });
+
+          // Check answers
+          for (let key in answers) {
+            const selected = document.querySelector(
+              `input[name="${key}"]:checked`
+            );
+            const questionDiv = selected
+              ? selected.closest(".quiz-question")
+              : document
+                  .querySelector(`[name="${key}"]`)
+                  .closest(".quiz-question");
+
+            if (selected && selected.value === answers[key]) {
+              score++;
+              questionDiv.classList.add("correct");
+            } else {
+              questionDiv.classList.add("incorrect");
+              const correctAnswer = document.createElement("p");
+              correctAnswer.classList.add("correct-answer");
+              correctAnswer.style.color = "#e53935";
+              correctAnswer.style.fontWeight = "bold";
+              correctAnswer.innerText = `Correct answer: ${answers[key]})`;
+              questionDiv.appendChild(correctAnswer);
+            }
+          }
+
+          // Show score + retake button immediately
+          resultDiv.innerText = `You scored ${score} out of ${total}`;
+          retakeBtn.style.display = "inline-block";
+
+          // Recalculate quiz height so results are visible instantly
+          if (quizOpen) {
+            quizContent.style.maxHeight = "none"; // allow full auto height
+          }
+        });
+
+      // Handle Retake
+      retakeBtn.addEventListener("click", () => {
+        quizForm.reset();
+        resultDiv.innerText = "";
+        document.querySelectorAll(".quiz-question").forEach((q) => {
+          q.classList.remove("correct", "incorrect");
+          const oldAnswer = q.querySelector(".correct-answer");
+          if (oldAnswer) oldAnswer.remove();
+        });
+        retakeBtn.style.display = "none";
+        window.scrollTo({ top: quizForm.offsetTop - 100, behavior: "smooth" });
+
+        // Reset height again after retake
+        if (quizOpen) {
+          quizContent.style.maxHeight = quizContent.scrollHeight + "px";
+        }
+      });
+    </script>
+  </body>
+</html>

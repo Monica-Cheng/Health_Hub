@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8"/>
+        <title>Drop & Eat Game</title>
+        <!--Game font-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+        <style>
+            body{
+                margin:0;
+                display:flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                font-family: Arial, Helvetica, sans-serif;
+                background-color: rgba(111, 109, 109, 0.201);
+            }
+            button{
+                font-size: 25px;
+                background: linear-gradient(to bottom,#bff4be,#d6f6d5,#edf9eb);
+                color: black;
+                border-radius: 25px;
+                padding: 10px 20px;
+                cursor: pointer;
+            }
+            #game{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            #container{
+                position:relative;
+                width:400px;
+                height: 500px;
+                border: 2px solid whitesmoke;
+                border-radius: 20px;
+                background: linear-gradient(to bottom, #e2fdfa, #f6f3ee);
+                overflow:hidden;
+            }
+            #player{
+                position:absolute;
+                bottom:10px;
+                left:200px;
+                width:60px; /* Basket width */
+                height:40px;/* Basket height */
+                border-radius: 0 0 20px 20px;
+                background:linear-gradient(to bottom,#deb887, #8b4513);
+                transform:translateX(-50%);
+            }
+            #score,#message{
+                position:absolute;
+                top: 10px;
+                left: 10px;
+                font-family:'Pacifico',cursive;
+                font-weight: bold;
+                font-size: 29px;
+
+            }
+             #time{
+                position:absolute;
+                top: 10px;
+                right: 10px;
+                font-family:'Pacifico',cursive;
+                font-weight: bold;
+                font-size: 29px;
+            }
+            .food{ position:absolute; width:40px; height:40px; top:0; }
+        </style>
+    </head>
+    <body>
+         <div id="game">
+            <div id="container">
+                <div id="player"></div>
+                <div id="score">Score:0</div>
+                <div id="time">Time:15</div>
+            </div>
+            <button id="clickme">Start</button>
+        </div>
+        <script>
+            let level= 1;
+            /*Basket Movement */
+           const player = document.getElementById('player');
+           document.addEventListener('keydown',(e)=>{
+            if(!running){
+                return; // Only allow movement of basket during game
+            }
+            
+            const left=parseInt(window.getComputedStyle(player).left)
+
+            if (e.key=='ArrowLeft'  && left >40 || e.key=='a' && left >40)player.style.left=(left-20)+'px'; /*Left arrow */
+            if (e.key === 'ArrowRight' && left < (400 - 50) || e.key=='d' && left < (400 - 50)) player.style.left = (left + 20) + 'px'; /*Right arrow */
+           });
+
+           /*Falling pictures */
+           const container = document.getElementById('container');
+           const images1 =['gameimg/cake.png','gameimg/ham.png','gameimg/egg.png','gameimg/salad.png','gameimg/bubble.png','gameimg/milk.png','gameimg/carrot.png','gameimg/veg.png'];
+           const images2 = ['gameimg/cake.png','gameimg/ham.png','gameimg/egg.png','gameimg/milk.png','gameimg/carrot.png','gameimg/cupnood.png','gameimg/pudding.png','gameimg/greentea.png','gameimg/water.png'];
+           const images3 =['gameimg/cake.png','gameimg/ham.png','gameimg/egg.png','gameimg/milk.png','gameimg/carrot.png','gameimg/cupnood.png','gameimg/pudding.png','gameimg/greentea.png','gameimg/bomb.png','gameimg/water.png']
+
+           function fallingFood(){
+            if(!running){
+                return;
+            }
+            const food =document.createElement('img');
+
+            let currImages,junkFoods,healthyFoods;
+            if(level===1){
+                currImages=images1; junkFoods=['gameimg/ham','bubble','gameimg/cake'];
+            }
+            else if(level===2){
+                currImages=images2;junkFoods=['gameimg/cake','gameimg/ham','cupnood','pudding'];}
+            else{
+                currImages=images3;
+                junkFoods=['gameimg/cake.png','gameimg/ham.png','gameimg/cupnood.png','gameimg/pudding.png'];
+                healthyFoods=['gameimg/egg.png','gameimg/milk.png','gameimg/carrot.png','gameimg/greentea.png','gameimg/water.png'];
+            }
+
+            let chosen;
+            if(level===3){
+                let rand =Math.random();
+                if(rand<0.6){chosen = healthyFoods[Math.floor(Math.random() * healthyFoods.length)];}
+                else if(rand <0.9){chosen = junkFoods[Math.floor(Math.random() * junkFoods.length)];}
+                else{chosen='gameimg/bomb.png'};
+            }
+            else{
+                chosen=currImages[Math.floor(Math.random()*currImages.length)]
+            }
+
+            food.src=chosen;
+            food.className='food';
+
+            if(chosen==='gameimg/bomb.png'){food.dataset.type='bomb';}
+            else if(junkFoods.some(junk => chosen.includes(junk))){
+                food.dataset.type='junk';
+            }
+            else{food.dataset.type='healthy';}
+
+            food.style.left = Math.random() * (400 - 40) + 'px';
+            food.style.top = '0px';
+            container.appendChild(food);
+           }
+
+           let end;
+           let fallSpeed = 2.5;   
+           let running = false;
+           
+           function moveFoods(){
+            if (!running){
+                return;
+            } 
+            document.querySelectorAll('.food').forEach(food => { //Take all the food pictures and for each food
+                const top = parseFloat(food.style.top || 0);
+                food.style.top = (top + fallSpeed) + 'px';
+                if (top > 600) food.remove();});
+                requestAnimationFrame(moveFoods); // start the loop
+            }
+
+            let score =0;
+            const getScore=document.getElementById('score');
+            function catchBall(){
+                if(!running){
+                    return;
+                }
+                const playercatch = player.getBoundingClientRect();
+                document.querySelectorAll('.food').forEach(food=>{
+                    const foodRect = food.getBoundingClientRect();
+
+                    const catchIntoBasket=foodRect.bottom >= playercatch.top && foodRect.left <= playercatch.right && foodRect.right >= playercatch.left &&foodRect.top <= playercatch.bottom;
+
+                    if (catchIntoBasket){
+                        if(food.dataset.type =='junk'){
+                            score--;
+                        }
+                        else if(food.dataset.type=='bomb'){score-=2;}
+                        else{score ++;}
+
+                        food.remove(); //Once the basket catches a food, then it will disappears from game
+                        getScore.textContent =`Score: ${score}`
+                    }
+    
+                }); 
+            }
+            setInterval(catchBall,50);
+
+            //For timing
+            let timeLeft =20;
+            let gameTime;
+            function countdown(){
+                document.getElementById('time').innerText='Time: '+ timeLeft;
+
+                //Now start the timer
+                gameTime=setInterval(()=>{
+                    timeLeft--;
+                     document.getElementById('time').innerText='Time: '+ timeLeft;
+                     if(timeLeft <= 0){
+                        clearInterval(gameTime); //stop the time
+                        endGame(); //call end game
+                    }
+                },1000)
+            }
+
+            
+
+            const startBtn = document.getElementById('clickme');
+            startBtn.addEventListener('click',startGame);
+            function startGame(){
+                startBtn.disabled = true; 
+                score = 0;
+                if(level===1){
+                    timeLeft=20;
+                    fallSpeed=2.5;
+                }
+                else if(level===2){
+                    timeLeft=20;
+                    fallSpeed=3;
+                }
+                else if(level ===3){
+                    timeLeft=17;
+                    fallSpeed=3.5;
+                }
+                running = true;
+                player.style.left = '200px'; //reset basket position
+                getScore.textContent = `Score: ${score}`;
+                end = setInterval(fallingFood, 1000);
+                countdown();
+                requestAnimationFrame(moveFoods);
+            }
+           
+            
+            function endGame(win){
+                running=false;
+                clearInterval(end);
+                clearInterval(gameTime);
+                document.querySelectorAll('.food').forEach(food => food.remove());
+                startBtn.disabled=false;
+
+                //Lose or win pop up message
+                if(score >= 5){
+                    if(level==1){
+                        alert("You win Level 1! Now, proceed to Level 2!")
+                        level=2;
+                        setTimeout(()=>{startGame();},1000);
+                    }
+                    else if(level===2){
+                        alert("Great! You win again! Last Round Level 3!!!")
+                        level =3;
+                        setTimeout(()=>{startGame();},1000);
+                    }
+                    else if(level ===3){
+                        alert("You won !! Congrats!")
+                        level=1;
+                    }
+                }
+                else{
+                    alert("OMG!You Lose!");
+                }
+            }
+
+        </script>
+    </body>
+</html>

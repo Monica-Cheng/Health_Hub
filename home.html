@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Health Hub - Home</title>
+    <link rel="stylesheet" href="style(home).css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="logo-container">
+        <img src="logo-2.png" alt="Logo" class="logo" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Discover the importance of health and wellness</h1>
+      </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section">
+      <div class="intro-image">
+        <img src="homeimg/homeintro.jpeg" alt="Introduction" />
+      </div>
+      <div class="intro-text">
+        <h2>What is our purpose</h2>
+        <p>
+          So our aim is for you guys to learn about how to stay healthy, whether
+          it be physical or mental. We know that it is tedious and boring to
+          learn such things, so this website is to help you guys learn about
+          health in a more interactive way.
+        </p>
+        <p>
+          In this website you will first have a personalized suggestion about
+          your health after you fill in your metrics. If you do not want a
+          personalized suggestion about you health, you can also browse around
+          and learn about how to stay healthy through interactive content, quiz
+          and games.
+        </p>
+      </div>
+    </section>
+
+    <!-- Health Issues Section -->
+    <section class="health-issues">
+      <h2>As you can see there is a rise in health issues throughout</h2>
+      <div class="issues-grid">
+        <div class="issue-card">
+          <img src="homeimg/homeissue1.jpeg" alt="Health Issue 1" />
+          <div class="issue-title">Obesity</div>
+        </div>
+        <div class="issue-card">
+          <img src="homeimg/homeissue2.jpeg" alt="Health Issue 2" />
+          <div class="issue-title">Heart Disease</div>
+        </div>
+        <div class="issue-card">
+          <img src="homeimg/homeissue3.jpeg" alt="Health Issue 3" />
+          <div class="issue-title">Infectious Diseases</div>
+        </div>
+        <div class="issue-card">
+          <img src="homeimg/homeissue4.jpeg" alt="Health Issue 4" />
+          <div class="issue-title">Contamination Issues</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aims Section -->
+    <section class="aims-section">
+      <h2>So...What are we aiming here?</h2>
+      <div class="aims-grid">
+        <div class="aim-card">
+          <img src="homeimg/homeaim1.jpeg" alt="Health" />
+          <h3>Health</h3>
+        </div>
+        <div class="aim-card">
+          <img src="homeimg/homeaim2.jpeg" alt="Needs" />
+          <h3>Needs</h3>
+        </div>
+        <div class="aim-card">
+          <img src="homeimg/homeaim3.jpeg" alt="Awareness" />
+          <h3>Awareness</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <button class="cta-button" id="startLearning">Start Learning</button>
+    </div>
+
+    <!-- Personalization Modal -->
+    <div id="personalizationModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+
+        <!-- Initial Choice -->
+        <div id="initialChoice">
+          <h2>Welcome!</h2>
+          <p>
+            Would you like a personalized learning experience based on your
+            health metrics?
+          </p>
+          <div class="modal-buttons">
+            <button class="btn-primary" id="yesPersonalized">
+              Yes, Personalize!
+            </button>
+            <button class="btn-secondary" id="noPersonalized">
+              No, Just Browse
+            </button>
+          </div>
+        </div>
+
+        <!-- Personalization Form -->
+        <div id="personalizationForm" class="hidden">
+          <h2>Tell Us About Yourself</h2>
+          <p>
+            We'll use this information to recommend the most relevant topics for
+            you.
+          </p>
+
+          <form id="healthForm">
+            <div class="form-group">
+              <label>Age</label>
+              <input
+                type="number"
+                id="age"
+                placeholder="6-100"
+                min="6"
+                max="100"
+                step="1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Gender</label>
+              <div class="gender-options">
+                <input
+                  type="radio"
+                  id="male"
+                  name="gender"
+                  value="male"
+                  checked
+                />
+                <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="female" />
+                <label for="female">Female</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Height (cm)</label>
+              <input
+                type="number"
+                id="height"
+                placeholder="10-300 cm"
+                min="10"
+                max="300"
+                step="0.1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Weight (kg)</label>
+              <input
+                type="number"
+                id="weight"
+                placeholder="10-300 kg"
+                min="10"
+                max="300"
+                step="0.1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Waist Circumference (inch)</label>
+              <input
+                type="number"
+                id="waistcircum"
+                placeholder="10-100 inch"
+                min="10"
+                max="100"
+                step="0.1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Daily Water Intake (ml)</label>
+              <input
+                type="number"
+                id="water"
+                placeholder="0-5000 ml"
+                min="0"
+                max="5000"
+                step="1"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Sleep Hours Per Night</label>
+              <input
+                type="number"
+                id="sleep"
+                step="0.5"
+                min="0"
+                max="24"
+                placeholder="0-24 hours"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Exercise Minutes Per Day</label>
+              <input
+                type="number"
+                id="exercise"
+                placeholder="0-1440 minutes"
+                min="0"
+                step="1"
+                max="1440"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Stress Level (1-10)</label>
+              <input
+                type="number"
+                id="stress"
+                min="1"
+                max="10"
+                step="1"
+                placeholder="1 = low, 10 = high"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Screen Time Per Day (hours)</label>
+              <input
+                type="number"
+                id="screenTime"
+                placeholder="0-24 hours"
+                min="0"
+                max="24"
+                step="0.1"
+                required
+              />
+            </div>
+
+            <div class="modal-buttons">
+              <button type="submit" class="btn-primary">
+                Get My Recommendations
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Results Display -->
+        <div id="resultsDisplay" class="hidden">
+          <h2>Your Personalized Recommendations</h2>
+          <div id="recommendationsList"></div>
+          <div class="modal-buttons">
+            <button class="btn-primary" id="continueToInfo">
+              Continue to Learn
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <img src="logo-2.png" alt="Logo" class="footer-logo" />
+        <div class="footer-text">
+          <h2>Welcome to health hub!</h2>
+        </div>
+      </div>
+      <div class="footer-section footer-address">
+        <h2>461 Clementi Rd, Singapore 599491</h2>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#">Privacy Policy</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="#">©2025 TinyCoders</a>
+      </div>
+    </footer>
+
+    <script>
+      const modal = document.getElementById("personalizationModal");
+      const startBtn = document.getElementById("startLearning");
+      const closeBtn = document.getElementById("closeModal");
+      const yesBtn = document.getElementById("yesPersonalized");
+      const noBtn = document.getElementById("noPersonalized");
+      const healthForm = document.getElementById("healthForm");
+      const continueBtn = document.getElementById("continueToInfo");
+
+      const initialChoice = document.getElementById("initialChoice");
+      const personalizationForm = document.getElementById(
+        "personalizationForm"
+      );
+      const resultsDisplay = document.getElementById("resultsDisplay");
+
+      let userData = {};
+      let recommendations = [];
+
+      startBtn.onclick = () => openModal();
+
+      function openModal() {
+        modal.style.display = "block";
+        initialChoice.classList.remove("hidden");
+        personalizationForm.classList.add("hidden");
+        resultsDisplay.classList.add("hidden");
+      }
+
+      closeBtn.onclick = () => {
+        modal.style.display = "none";
+      };
+
+      window.onclick = (e) => {
+        if (e.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+
+      yesBtn.onclick = () => {
+        initialChoice.classList.add("hidden");
+        personalizationForm.classList.remove("hidden");
+      };
+
+      noBtn.onclick = () => {
+        modal.style.display = "none";
+        window.location.href = "learn.html";
+      };
+
+      continueBtn.onclick = () => {
+        window.location.href = "learn.html";
+      };
+
+      healthForm.onsubmit = (e) => {
+        e.preventDefault();
+
+        userData = {
+          gender:
+            document.querySelector('input[name="gender"]:checked')?.value ||
+            null,
+          age: parseFloat(document.getElementById("age").value),
+          height: parseFloat(document.getElementById("height").value),
+          weight: parseFloat(document.getElementById("weight").value),
+          waist: parseFloat(document.getElementById("waistcircum").value),
+          water: parseFloat(document.getElementById("water").value),
+          sleep: parseFloat(document.getElementById("sleep").value),
+          exercise: parseFloat(document.getElementById("exercise").value),
+          stress: parseFloat(document.getElementById("stress").value),
+          screenTime: parseFloat(document.getElementById("screenTime").value),
+        };
+
+        const bmi = userData.weight / (userData.height / 100) ** 2;
+        userData.bmi = bmi.toFixed(1);
+
+        recommendations = generateRecommendations(userData);
+        displayRecommendations();
+      };
+
+      function generateRecommendations(data) {
+        const recs = [];
+
+        if (data.gender == "male" && (data.bmi < 18 || data.bmi > 24)) {
+          recs.push({
+            icon: "🥗",
+            title: "Nutrition & Healthy Eating",
+            reason: `Your BMI is ${data.bmi}. Learn about balanced nutrition and healthy eating habits.`,
+            priority: "high",
+          });
+        }
+
+        if (data.gender == "female" && (data.bmi < 18 || data.bmi > 24)) {
+          recs.push({
+            icon: "🥗",
+            title: "Nutrition & Healthy Eating",
+            reason: `Your BMI is ${data.bmi}. Learn about balanced nutrition and healthy eating habits.`,
+            priority: "high",
+          });
+        }
+
+        if (data.gender == "male" && data.waist > 35) {
+          recs.push({
+            icon: "📏",
+            title: "About Waist Circumference",
+            reason: `Your Waist Circumference is ${data.waist}. Learn about it.`,
+            priority: "high",
+          });
+        }
+
+        if (data.gender == "female" && data.waist > 31) {
+          recs.push({
+            icon: "📏",
+            title: "About Waist Circumference",
+            reason: `Your Waist Circumference is ${data.waist}. Learn about it.`,
+            priority: "high",
+          });
+        }
+
+        if (
+          (data.gender == "male" && data.water < 3700) ||
+          (data.gender == "female" && data.water < 2700)
+        ) {
+          recs.push({
+            icon: "💧",
+            title: "Water & Hydration",
+            reason: `Your water intake (${data.water}ml) could be improved. Stay hydrated!`,
+            priority: "high",
+          });
+        }
+
+        if (data.sleep < 7 || data.sleep > 9) {
+          recs.push({
+            icon: "😴",
+            title: "Sleep & Rest",
+            reason: `You're getting ${data.sleep} hours of sleep. Adults need 7-9 hours for optimal health.`,
+            priority: "high",
+          });
+        }
+
+        if (data.exercise < 30) {
+          recs.push({
+            icon: "🏃",
+            title: "Physical Activity & Exercise",
+            reason: `You're exercising ${data.exercise} minutes/day. Try to reach at least 30 minutes daily.`,
+            priority: "medium",
+          });
+        }
+
+        if (data.stress >= 7) {
+          recs.push({
+            icon: "🧘",
+            title: "Stress Management",
+            reason: `Your stress level is ${data.stress}/10. Learn techniques to manage and reduce stress.`,
+            priority: "high",
+          });
+        }
+
+        if (data.screenTime > 4) {
+          recs.push({
+            icon: "📱",
+            title: "Digital Wellness",
+            reason: `You're using screens ${data.screenTime} hours/day. Excessive screen time can affect your wellbeing.`,
+            priority: "medium",
+          });
+        }
+
+        if (recs.length === 0) {
+          recs.push({
+            icon: "✨",
+            title: "You're doing great!",
+            reason:
+              "Your metrics look good! Explore all our topics to learn even more.",
+            priority: "low",
+          });
+        }
+
+        return recs;
+      }
+
+      function displayRecommendations() {
+        personalizationForm.classList.add("hidden");
+        resultsDisplay.classList.remove("hidden");
+
+        const recList = document.getElementById("recommendationsList");
+        recList.innerHTML = "";
+
+        recommendations.forEach((rec) => {
+          const recDiv = document.createElement("div");
+          recDiv.style.cssText = `
+          background: #f8f9fa;
+          padding: 1.5rem;
+          border-radius: 10px;
+          margin-bottom: 1rem;
+          border-left: 4px solid ${
+            rec.priority === "high" ? "#ccc3b9" : "#ddd0be"
+          };
+        `;
+          recDiv.innerHTML = `
+          <h3 style="color: #000000; margin-bottom: 0.5rem;">${rec.icon} ${rec.title}</h3>
+          <p style="color: #666;">${rec.reason}</p>
+        `;
+          recList.appendChild(recDiv);
+        });
+      }
+    </script>
+  </body>
+</html>

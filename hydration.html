@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hydration</title>
+    <style>
+      /* Reset & Base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f5f5;
+      }
+
+      /* Navigation Bar */
+      nav {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .logo-container {
+        padding: 15px 30px;
+      }
+      .logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background-color: #babab0;
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        flex: 1;
+        justify-content: space-around;
+      }
+      .nav-links li {
+        flex: 1;
+      }
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.3rem;
+        font-weight: 500;
+        padding: 35px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+      .nav-links a:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        transform: scale(1.05);
+      }
+
+      /* Header Section */
+      .header {
+        width: 1200px;
+        margin: 50px auto 0;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .header-image {
+        width: 100%;
+        height: 400px;
+        background-image: url("infoimg/hydration_main.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .header-image::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+      }
+      .header-title {
+        position: relative;
+        z-index: 1;
+        font-size: 3rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #ffffff;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Info Section */
+      .info-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: white;
+        padding: 60px;
+        width: 1200px;
+        margin: 40px auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .info-text {
+        flex: 1;
+        margin-right: 40px;
+      }
+      .info-text h2 {
+        font-size: 3rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #867773;
+        margin-bottom: 20px;
+      }
+      .info-text ol {
+        padding-left: 30px;
+      }
+      .info-text ol li {
+        font-size: 1.5rem;
+        color: #867773;
+        font-family: 'Droid Sans';;
+        line-height: 1.8;
+        text-align: justify;
+      }
+      .info-text ol li a {
+        text-decoration: none !important;
+        color: #867773 !important;
+        transition: color 0.3s !important;
+      }
+
+      .info-text ol li a:hover {
+        color: #333 !important;
+      }
+
+      .info-image img {
+        width: 500px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      #human,
+      #need,
+      #enough,
+      #tips {
+        display: flex; /*Horizontal row for children in human */
+        align-items: center;
+        justify-content: space-between;
+        background-color: white;
+        padding: 60px;
+        width: 1200px;
+        margin: 40px auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      #human .info-image,
+      #need .info-image,
+      #enough .info-image,
+      #tips .info-image {
+        flex: 1;
+        margin-right: 40px;
+      }
+      #human .info-image img,
+      #need .info-image img,
+      #enough .info-image img,
+      #tips .info-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+      #human .info-text,
+      #need .info-text,
+      #enough .info-text,
+      #tips .info-text {
+        flex: 2;
+      }
+      #human h3,
+      #need h3,
+      #enough h3,
+      #tips h3 {
+        font-size: 2.8rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #867773;
+        margin-bottom: 30px;
+      }
+      #human p,
+      #need ul li,
+      #infor p,
+      #need p,
+      #enough ul li,
+      #enough p,
+      #tips p {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        font-family: 'Droid Sans';
+        color: #867773;
+        margin-bottom: 15px;
+      }
+      #need ul {
+        padding-left: 20px;
+        list-style-type: disc;
+      }
+      #enough ul {
+        padding-left: 40px;
+        list-style-type: disc;
+      }
+
+      /* Quiz Section Styling */
+      #quiz {
+        background-color: #ffffff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border-radius: 15px;
+        width: 1200px;
+        margin: 60px auto;
+        padding: 40px 60px;
+      }
+
+      #quiz h3 {
+        font-family: "Droid Serif", Georgia, serif;
+        font-size: 2.2rem;
+        color: #867773;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        border-bottom: 2px solid #d4c9b8;
+        padding-bottom: 10px;
+      }
+
+      /* Toggle Button */
+      .toggle-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 10px 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease,
+          box-shadow 0.2s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .toggle-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+      /* Previous and Next buttons */
+      .prev-btn,
+      .next-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+      .prev-btn:hover,
+      .next-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+
+      /* Quiz Form Area */
+      #quizContent {
+        background-color: #faf9f6;
+        border-radius: 15px;
+        padding: 20px 30px;
+        margin-top: 20px;
+        border: 1px solid #e0d8cc;
+      }
+
+      /* Question text and answer options */
+      .quiz-question p {
+        font-weight: 600;
+        color: #867773;
+        margin-bottom: 10px;
+      }
+
+      .quiz-question label {
+        display: block;
+        margin-bottom: 6px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .quiz-question label:hover {
+        color: #5f514d;
+      }
+
+      /* Correct / Incorrect highlights */
+      .quiz-question.correct {
+        background-color: #f1f8f2;
+        border-left: 6px solid #7cb342;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .quiz-question.incorrect {
+        background-color: #fff1f1;
+        border-left: 6px solid #e53935;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      /* Submit button */
+      .submit-btn {
+        background: #b8afa0;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+      /* Retake Button Styling */
+      .retake-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .retake-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        padding: 60px 40px 40px;
+        margin-top: 80px;
+        border-radius: 40px 40px 0 0;
+      }
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .footer-section h3 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        font-family: "Droid Serif", Georgia, serif;
+      }
+      .footer-ref-container {
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+      }
+      .footer-logo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #babab0;
+        flex-shrink: 0;
+      }
+      .footer-links ul {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin: 12px 0;
+        position: relative;
+        padding-left: 25px;
+      }
+      .footer-links li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #ffffff;
+        font-size: 1.3em;
+      }
+      .footer-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+      }
+      .footer-links a:hover {
+        color: #333;
+      }
+      .footer-address {
+        text-align: center;
+        margin: 30px 0;
+      }
+      .footer-address h2 {
+        font-size: 1.3rem;
+        font-weight: normal;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        padding-top: 20px;
+        margin-top: 20px;
+      }
+      .footer-bottom a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+      .footer-bottom a:hover {
+        color: #333;
+      }
+
+      /* Responsive */
+      @media (max-width: 1200px) {
+        .header,
+        .info-section {
+          width: 95%;
+        }
+        .info-image img {
+          width: 100%;
+          height: auto;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          flex-direction: column;
+        }
+        .nav-links a {
+          border-left: none;
+          border-top: 1px solid rgba(255, 255, 255, 0.2);
+          padding: 20px;
+        }
+        .header-title {
+          font-size: 2rem;
+        }
+        .info-section {
+          flex-direction: column;
+          padding: 40px 30px;
+        }
+        .info-text {
+          margin-right: 0;
+          margin-bottom: 30px;
+        }
+        .info-text h2 {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 1200px) {
+        #human,
+        #need,
+        #enough,
+        #tips {
+          width: 95%;
+          flex-wrap: wrap; /* allow wrapping */
+        }
+        #human .info-image img,
+        #need .info-image img,
+        #enough .info-image img,
+        #tips .info-image img {
+          width: 100%;
+          height: auto;
+        }
+      }
+      @media (max-width: 768px) {
+        #human,
+        #need,
+        #enough,
+        #tips {
+          flex-direction: column; /* stack vertically on small screens */
+          align-items: center;
+        }
+        #human .info-text,
+        #need .info-text,
+        #enough .info-text,
+        #tips .info-text {
+          margin-right: 0;
+        }
+        #human .info-image,
+        #need .info-image,
+        #enough .info-image,
+        #tips .info-image {
+          margin-bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="logo-container">
+        <img src="logo-2.png" alt="Logo" class="logo" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header">
+      <div class="header-image">
+        <span class="header-title">Hydration</span>
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section" id="infor">
+      <div class="info-text">
+        <h2>Water and Hydration</h2>
+        <p>
+          Many people are curious about how much water we should consume a day,
+          but there is no simple answer to this, as it depends on several
+          factors such as your health, how much you exercise and where you
+          settle in. But all in all, it doesn’t hurt to learn more about healthy
+          water intake and generally about water in the human body to help keep
+          yourself healthy.
+        </p>
+        <ol>
+          <li><a href="#human">Water in human body</a></li>
+          <li><a href="#need">Amount of water needed</a></li>
+          <li>
+            <a href="#enough"
+              >How to determine that you have had enough water</a
+            >
+          </li>
+          <li><a href="#tips">Tips</a></li>
+          <li><a href="learn.html#physical">Back to Info</a></li>
+        </ol>
+      </div>
+      <div class="info-image">
+        <img src="infoimg/hydration_info.jpg" alt="Hydration" />
+      </div>
+    </section>
+    <br /><br />
+
+    <section id="human" class="info-section">
+      <div class="info-image">
+        <img src="infoimg/hydration_human.jpg" alt="Water in human body" />
+      </div>
+      <div class="info-text">
+        <h3>Water in human body</h3>
+        <p>
+          Water in humans takes up about 50% to 70% of our body weight, and
+          basically is the core chemical that we depend on to help us survive.
+          Our body uses water to help us remove wastes, regulate body
+          temperature, lubricate your joints, help protect the tissues in your
+          body and many more. Not consuming enough water can cause you to be
+          dehydrated and this dehydration can cause you to lack in energy and
+          worn you out.
+        </p>
+      </div>
+    </section>
+    <br />
+
+    <section id="need" class="info-section">
+      <div class="info-text">
+        <h3>Amount of water needed</h3>
+        <p>
+          In a day, we use up the water in our body through our breath, urine,
+          bowel movement and sweat. Thus for our body to be able to function and
+          continue, we need to charge ourselves with more water supply, either
+          through drinking drinks or eating foods that have water content in it.
+        </p>
+        <p>
+          So for the question of how much do we actually have to drink per day,
+          studies have shown that a healthy adult that stays in an area with
+          moderate temperature requires the following water intake to stay
+          sufficient.
+        </p>
+        <ul>
+          <li><strong>Men:</strong>Men: About 15.5 cups (3.7 liters)</li>
+          <li><strong>Women:</strong>About 11.5 cups (2.7 liters)</li>
+        </ul>
+      </div>
+      <div class="info-image">
+        <img src="infoimg/hydration_need.jpg" alt="Amount of water needed" />
+      </div>
+    </section>
+    <br />
+
+    <section id="enough" class="info-section">
+      <div class="info-image">
+        <img src="infoimg/hydration_enough.jpg" alt="Enough water" />
+      </div>
+      <div class="info-text">
+        <h3>How to determine that you have had enough water</h3>
+        <p>
+          To determine if you have consumed enough water, you can generally
+          decide by knowing that you don’t often feel thirsty and the color of
+          your urine is colorless or light yellow. If required, you can consult
+          a doctor or dietitian to help you decide on how much fluid you need
+          per day.
+        </p>
+        <p>
+          To avoid dehydration it is suggested that you drink a glass of water
+          during these periods:
+        </p>
+        <ul>
+          <li>During every meal and in between them as well</li>
+          <li>Before, during and after you exercise</li>
+          <li>When you are thirsty</li>
+        </ul>
+        <p>
+          But keep in mind that drinking too much water is also not recommended
+          as if the body consumed excess amounts of water, the kidneys will not
+          be able to clear out the excess water thus causing a problem for your
+          body.
+        </p>
+      </div>
+    </section>
+    <br />
+
+    <section id="tips" class="info-section">
+      <div class="info-text">
+        <h3>Tips</h3>
+        <p>
+          Do carry a water bottle around, drink before you feel thirsty and know
+          what water can be taken from water rich foods too.
+        </p>
+      </div>
+      <div class="info-image">
+        <img src="infoimg/hydration_tips.jpg" alt="Tips" />
+      </div>
+    </section>
+    <br />
+
+    <!-- Collapsible Quiz Section -->
+    <section
+      id="quiz"
+      class="info-section"
+      style="flex-direction: column; align-items: flex-start"
+    >
+      <h3
+        style="
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        Quick Quiz: Test Your Knowledge
+        <button id="toggleQuiz" class="toggle-btn">Take Quiz ▼</button>
+      </h3>
+
+      <div
+        id="quizContent"
+        style="
+          width: 100%;
+          overflow: hidden;
+          max-height: 0;
+          transition: max-height 0.5s ease-out;
+        "
+      >
+        <form
+          id="waterCompositionQuiz"
+          style="
+            width: 100%;
+            font-size: 1.2rem;
+            color: #867773;
+            margin-top: 20px;
+          "
+        >
+          <!-- Question 1 -->
+          <div class="quiz-question">
+            <p>
+              <strong>1. Water Composition:</strong><br />
+              What percentage range of an adult human's body weight is water?
+            </p>
+            <label
+              ><input type="radio" name="q1" value="A" /> A) 10% to 30% </label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="B" /> B) 30% to 50% </label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="C" /> C)50% to 70% </label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="D" /> D) 70% to 90%
+            </label>
+          </div>
+          <hr style="margin: 20px 0; border: 1px solid #ddd" />
+
+          <!-- Question 2 -->
+          <div class="quiz-question">
+            <p>
+              <strong>2. Water Functions:</strong><br />
+              All of the following are mentioned as ways the body uses water,
+              EXCEPT:
+            </p>
+            <label
+              ><input type="radio" name="q2" value="A" />A) Lubricate your
+              joints</label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="B" /> B) Help protect the
+              tissues in your body </label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="C" /> C) Help produce
+              hormones for metabolism </label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="D" /> D) Remove wastes
+            </label>
+          </div>
+          <hr style="margin: 20px 0; border: 1px solid #ddd" />
+
+          <!-- Question 3 -->
+          <div class="quiz-question">
+            <p>
+              <strong>3. Determining Hydration:</strong><br />
+              According to the provided content, what are the two main ways a
+              person can generally determine if they have consumed an adequate
+              amount of water?
+            </p>
+            <label
+              ><input type="radio" name="q3" value="A" />A) Tracking their total
+              daily calorie intake and weight. </label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="B" /> B) Not often feeling
+              thirsty and the color of their urine is colorless or light yellow. </label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="C" /> C) Consuming the exact
+              recommended 15.5 cups (for men) or 11.5 cups (for women) daily. </label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="D" /> D) Drinking only
+              during meals and avoiding all other drinks. grams</label
+            >
+          </div>
+
+          <button type="button" id="submitQuiz" class="submit-btn">
+            Submit Answers
+          </button>
+        </form>
+
+        <div
+          id="quizResult"
+          style="margin-top: 20px; font-weight: bold; font-size: 1.2rem"
+        ></div>
+      </div>
+    </section>
+    <!-- Navigation Buttons -->
+    <div
+      class="nav-buttons"
+      style="
+        width: 1200px;
+        margin: 40px auto;
+        display: flex;
+        justify-content: space-between;
+      "
+    >
+      <a href="nutrition.html" class="prev-btn">← Previous</a>
+      <a href="rest.html" class="next-btn">Next →</a>
+    </div>
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section footer-links">
+          <h3>References</h3>
+          <div class="footer-ref-container">
+            <img src="logo-2.png" alt="Logo" class="footer-logo" />
+            <ul>
+              <li>
+                <a
+                  href="https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/water/art-20044256"
+                  target="_blank"
+                  >Mayo Clinic for water and hydration</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-section footer-address">
+          <h2>461 Clementi Rd, Singapore 599491</h2>
+        </div>
+
+        <div class="footer-bottom">
+          <a href="#">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="#">©2025 TinyCoders</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const toggleBtn = document.getElementById("toggleQuiz");
+      const quizContent = document.getElementById("quizContent");
+      const quizForm = document.getElementById("waterCompositionQuiz");
+      const resultDiv = document.getElementById("quizResult");
+
+      // Create Retake button dynamically
+      const retakeBtn = document.createElement("button");
+      retakeBtn.textContent = "Retake Quiz";
+      retakeBtn.className = "retake-btn";
+      retakeBtn.style.display = "none";
+      quizContent.appendChild(retakeBtn);
+
+      let quizOpen = false;
+
+      toggleBtn.addEventListener("click", () => {
+        quizOpen = !quizOpen;
+        if (quizOpen) {
+          quizContent.style.maxHeight = quizContent.scrollHeight + "px";
+          toggleBtn.textContent = "Hide Quiz ▲";
+        } else {
+          quizContent.style.maxHeight = "0";
+          toggleBtn.textContent = "Take Quiz ▼";
+        }
+      });
+
+      // Handle Submit
+      document
+        .getElementById("submitQuiz")
+        .addEventListener("click", function () {
+          const answers = { q1: "D", q2: "D", q3: "B" };
+          let score = 0;
+          const total = Object.keys(answers).length;
+
+          // Clear previous highlights and messages
+          document.querySelectorAll(".quiz-question").forEach((q) => {
+            q.classList.remove("correct", "incorrect");
+            const oldAnswer = q.querySelector(".correct-answer");
+            if (oldAnswer) oldAnswer.remove();
+          });
+
+          // Check answers
+          for (let key in answers) {
+            const selected = document.querySelector(
+              `input[name="${key}"]:checked`
+            );
+            const questionDiv = selected
+              ? selected.closest(".quiz-question")
+              : document
+                  .querySelector(`[name="${key}"]`)
+                  .closest(".quiz-question");
+
+            if (selected && selected.value === answers[key]) {
+              score++;
+              questionDiv.classList.add("correct");
+            } else {
+              questionDiv.classList.add("incorrect");
+              const correctAnswer = document.createElement("p");
+              correctAnswer.classList.add("correct-answer");
+              correctAnswer.style.color = "#e53935";
+              correctAnswer.style.fontWeight = "bold";
+              correctAnswer.innerText = `Correct answer: ${answers[key]})`;
+              questionDiv.appendChild(correctAnswer);
+            }
+          }
+
+          // Show score + retake button immediately
+          resultDiv.innerText = `You scored ${score} out of ${total}`;
+          retakeBtn.style.display = "inline-block";
+
+          // Recalculate quiz height so results are visible instantly
+          if (quizOpen) {
+            quizContent.style.maxHeight = "none"; // allow full auto height
+          }
+        });
+
+      // Handle Retake
+      retakeBtn.addEventListener("click", () => {
+        quizForm.reset();
+        resultDiv.innerText = "";
+        document.querySelectorAll(".quiz-question").forEach((q) => {
+          q.classList.remove("correct", "incorrect");
+          const oldAnswer = q.querySelector(".correct-answer");
+          if (oldAnswer) oldAnswer.remove();
+        });
+        retakeBtn.style.display = "none";
+        window.scrollTo({ top: quizForm.offsetTop - 100, behavior: "smooth" });
+
+        // Reset height again after retake
+        if (quizOpen) {
+          quizContent.style.maxHeight = quizContent.scrollHeight + "px";
+        }
+      });
+    </script>
+  </body>
+</html>

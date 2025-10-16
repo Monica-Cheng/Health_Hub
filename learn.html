@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Hub - Learn</title>
+    <link rel="stylesheet" href="style(learn).css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="logo-container">
+        <img src="logo-2.png" alt="Logo" class="logo" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header">
+      <div class="header-image">
+        <span class="header-title">Here's What You Need To Know</span>
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section">
+      <div class="info-text">
+        <h2>The Balance of Body and Mind</h2>
+        <p>
+          True health is more than just a fit body—it's a harmony between
+          physical and mental well-being. When the body is active and nourished,
+          it strengthens the mind, improving focus, confidence, and emotional
+          stability. Likewise, a calm and positive mind helps the body recover
+          faster, lowers stress levels, and boosts energy. Ignoring either side
+          creates imbalance: physical strain can drain mental strength, and
+          mental stress can weaken the body. Lasting health comes from caring
+          for both—the body that carries us and the mind that guides us.
+        </p>
+      </div>
+      <div class="info-image">
+        <img src="infoimg/infoimg1.jpeg" alt="Balance of Body and Mind" />
+      </div>
+    </section>
+
+    <!-- Physical Health Section -->
+    <section class="physical-health" id="physical">
+      <h2>Physical Health</h2>
+      <div class="feature-grid">
+        <a
+          href="nutrition.html"
+          class="feature-tab"
+          style="background-image: url('infoimg/info_nutrition.jpeg')"
+        >
+          <span>Nutrition</span>
+        </a>
+        <a
+          href="hydration.html"
+          class="feature-tab"
+          style="background-image: url('infoimg/info_hydration.jpeg')"
+        >
+          <span>Hydration</span>
+        </a>
+        <a
+          href="rest.html"
+          class="feature-tab"
+          style="background-image: url('infoimg/info_rest.jpeg')"
+        >
+          <span>Rest</span>
+        </a>
+        <a
+          href="exercise.html"
+          class="feature-tab"
+          style="background-image: url('infoimg/info_exercise.jpeg')"
+        >
+          <span>Exercise</span>
+        </a>
+
+        <a
+          href="weight.html"
+          class="feature-tab"
+          style="background-image: url('infoimg/info_weight.jpeg')"
+        >
+          <span>Weight</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Mental Health Section -->
+    <section class="mental-health">
+      <h2>Mental Health</h2>
+      <div class="slideshow-container">
+        <div class="slide active">
+          <a href="stress.html">
+            <img src="infoimg/info_slide1.jpeg" alt="Stress Management" />
+            <div class="caption">Stress Management</div>
+          </a>
+        </div>
+        <div class="slide">
+          <a href="emotional.html">
+            <img src="infoimg/info_slide3.jpeg" alt="Emotional Intelligence" />
+            <div class="caption">Emotional Intelligence & Self-Awareness</div>
+          </a>
+        </div>
+        <div class="slide">
+          <a href="screentime.html">
+            <img src="infoimg/info_slide5.jpeg" alt="Screen Time" />
+            <div class="caption">Screen Time & Digital Wellness</div>
+          </a>
+        </div>
+
+        <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+        <a class="next" onclick="changeSlide(1)">&#10095;</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section footer-links">
+          <h3>References</h3>
+          <div class="footer-ref-container">
+            <img src="logo-2.png" alt="Logo" class="footer-logo" />
+            <ul>
+              <li>
+                <a
+                  href="https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/water/art-20044256"
+                  target="_blank"
+                  >Mayo Clinic for water and hydration</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+                  target="_blank"
+                  >WHO for nutrition and health</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://my.clevelandclinic.org/health/body/12148-sleep-basics"
+                  target="_blank"
+                  >Clevelandclinic for sleep and rest</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.heart.org/en/healthy-living/fitness/fitness-basics/aha-recs-for-physical-activity-in-adults"
+                  target="_blank"
+                  >Heart.org for physical activity and exercise</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.bcm.edu/news/body-fat-percentage-vs-bmi-which-is-important"
+                  target="_blank"
+                  >bcm.edu for body composition and weight
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.mobileguardian.com/blog/digital-wellbeing-balancing-screen-time-for-a-healthier-life"
+                  target="_blank"
+                  >mobileguardian for Screen Time and Digital Awareness
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.helpguide.org/mental-health/stress/stress-management"
+                  target="_blank"
+                  >helpguide for Stress Management</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.verywellmind.com/what-is-emotional-intelligence-2795423"
+                  target="_blank"
+                  >verywellmind for emotional Emotional Intelligence &
+                  Self-Awareness
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-section footer-address">
+          <h2>461 Clementi Rd, Singapore 599491</h2>
+        </div>
+
+        <div class="footer-bottom">
+          <a href="#">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="#">©2025 TinyCoders</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      let slideIndex = 0;
+      const slides = document.getElementsByClassName("slide");
+      let autoSlideInterval;
+
+      function showSlide(index) {
+        for (let i = 0; i < slides.length; i++) {
+          slides[i].classList.remove("active");
+        }
+
+        if (index >= slides.length) slideIndex = 0;
+        else if (index < 0) slideIndex = slides.length - 1;
+        else slideIndex = index;
+
+        slides[slideIndex].classList.add("active");
+      }
+
+      function changeSlide(n) {
+        showSlide(slideIndex + n);
+        resetAutoSlide();
+      }
+
+      function autoSlide() {
+        showSlide(slideIndex + 1);
+      }
+
+      function resetAutoSlide() {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = setInterval(autoSlide, 4000);
+      }
+
+      autoSlideInterval = setInterval(autoSlide, 4000);
+    </script>
+  </body>
+</html>

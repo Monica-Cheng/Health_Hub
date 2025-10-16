@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen Time & Digital Wellness</title>
+    <style>
+      /* Reset & Base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f5f5;
+      }
+
+      /* Navigation Bar */
+      nav {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .logo-container {
+        padding: 15px 30px;
+      }
+      .logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background-color: #babab0;
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        flex: 1;
+        justify-content: space-around;
+      }
+      .nav-links li {
+        flex: 1;
+      }
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.3rem;
+        font-weight: 500;
+        padding: 35px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+      .nav-links a:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        transform: scale(1.05);
+      }
+
+      /* Header Section */
+      .header {
+        width: 1200px;
+        margin: 50px auto 0;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .header-image {
+        width: 100%;
+        height: 400px;
+        background-image: url("infoimg/screen_main.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .header-image::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+      }
+      .header-title {
+        position: relative;
+        z-index: 1;
+        font-size: 3rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #ffffff;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Info Section */
+      .info-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: white;
+        padding: 60px;
+        width: 1200px;
+        margin: 40px auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .info-text {
+        flex: 1;
+        margin-right: 40px;
+      }
+      .info-text h2 {
+        font-size: 3rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #867773;
+        margin-bottom: 20px;
+      }
+      .info-text ol {
+        padding-left: 30px;
+      }
+      .info-text ol li {
+        font-size: 1.5rem;
+        color: #867773;
+        font-family: 'Droid Sans';
+        line-height: 1.8;
+        text-align: justify;
+      }
+      .info-text ol li a {
+        text-decoration: none !important;
+        color: #867773 !important;
+        transition: color 0.3s !important;
+      }
+
+      .info-text ol li a:hover {
+        color: #333 !important;
+      }
+
+      .info-image img {
+        width: 500px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      #impact,
+      #simple,
+      #digital,
+      #mindful,
+      #reflect {
+        display: flex; /*Horizontal row for children in human */
+        align-items: center;
+        justify-content: space-between;
+        background-color: white;
+        padding: 60px;
+        width: 1200px;
+        margin: 40px auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      #impact .info-image,
+      #simple .info-image,
+      #digital .info-image,
+      #mindful .info-image,
+      #reflect .info-image {
+        flex: 1;
+        margin-right: 40px;
+      }
+      #impact .info-image img,
+      #simple .info-image img,
+      #digital .info-image img,
+      #mindful .info-image img,
+      #reflect .info-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+      #impact .info-text,
+      #simple .info-text,
+      #digital .info-text {
+        flex: 2;
+      }
+      #impact h3,
+      #simple h3,
+      #digital h3,
+      #mindful h3,
+      #reflect h3 {
+        font-size: 2.8rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #867773;
+        margin-bottom: 30px;
+      }
+      #impact p,
+      #impact ul li,
+      #simple ol li,
+      #infor p,
+      #simple p,
+      #digital ul li,
+      #digital p,
+      #mindful ul li,
+      #mindful p,
+      #reflect ul li,
+      #reflect p {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        font-family: 'Droid Sans';
+        color: #867773;
+        margin-bottom: 15px;
+      }
+      #impact ul,
+      #digital ul,
+      #mindful ul,
+      #reflect ul {
+        padding-left: 20px;
+        list-style-type: disc;
+      }
+      #simple ol {
+        list-style-type: decimal;
+        padding-left: 20px;
+      }
+
+      /* Toggle Button */
+      .toggle-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 10px 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease,
+          box-shadow 0.2s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .toggle-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+      /* Previous and Next buttons */
+      .prev-btn,
+      .next-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+      .prev-btn:hover,
+      .next-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+
+      /* Quiz Form Area */
+      #quizContent {
+        background-color: #faf9f6;
+        border-radius: 15px;
+        padding: 20px 30px;
+        margin-top: 20px;
+        border: 1px solid #e0d8cc;
+      }
+
+      /* Question text and answer options */
+      .quiz-question p {
+        font-weight: 600;
+        color: #867773;
+        margin-bottom: 10px;
+      }
+
+      .quiz-question label {
+        display: block;
+        margin-bottom: 6px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .quiz-question label:hover {
+        color: #5f514d;
+      }
+
+      /* Correct / Incorrect highlights */
+      .quiz-question.correct {
+        background-color: #f1f8f2;
+        border-left: 6px solid #7cb342;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .quiz-question.incorrect {
+        background-color: #fff1f1;
+        border-left: 6px solid #e53935;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      /* Submit button */
+      .submit-btn {
+        background: #b8afa0;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+      /* Retake Button Styling */
+      .retake-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .retake-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        padding: 60px 40px 40px;
+        margin-top: 80px;
+        border-radius: 40px 40px 0 0;
+      }
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .footer-section h3 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        font-family: "Droid Serif", Georgia, serif;
+      }
+      .footer-ref-container {
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+      }
+      .footer-logo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #babab0;
+        flex-shrink: 0;
+      }
+      .footer-links ul {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin: 12px 0;
+        position: relative;
+        padding-left: 25px;
+      }
+      .footer-links li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #ffffff;
+        font-size: 1.3em;
+      }
+      .footer-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+      }
+      .footer-links a:hover {
+        color: #333;
+      }
+      .footer-address {
+        text-align: center;
+        margin: 30px 0;
+      }
+      .footer-address h2 {
+        font-size: 1.3rem;
+        font-weight: normal;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        padding-top: 20px;
+        margin-top: 20px;
+      }
+      .footer-bottom a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+      .footer-bottom a:hover {
+        color: #333;
+      }
+
+      /* Responsive */
+      @media (max-width: 1200px) {
+        .header,
+        .info-section {
+          width: 95%;
+        }
+        .info-image img {
+          width: 100%;
+          height: auto;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          flex-direction: column;
+        }
+        .nav-links a {
+          border-left: none;
+          border-top: 1px solid rgba(255, 255, 255, 0.2);
+          padding: 20px;
+        }
+        .header-title {
+          font-size: 2rem;
+        }
+        .info-section {
+          flex-direction: column;
+          padding: 40px 30px;
+        }
+        .info-text {
+          margin-right: 0;
+          margin-bottom: 30px;
+        }
+        .info-text h2 {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 1200px) {
+        #impact,
+        #simple,
+        #digital,
+        #mindful,
+        #reflect {
+          width: 95%;
+          flex-wrap: wrap; /* allow wrapping */
+        }
+        #impact .info-image img,
+        #simple .info-image img,
+        #digital .info-image img,
+        #tips .info-image img,
+        #mindful .info-image img,
+        #reflect .info-image img {
+          width: 100%;
+          height: auto;
+        }
+      }
+      @media (max-width: 768px) {
+        #impact,
+        #simple,
+        #digital,
+        #mindul,
+        #reflect {
+          flex-direction: column; /* stack vertically on small screens */
+          align-items: center;
+        }
+        #impact .info-text,
+        #simple .info-text,
+        #digital .info-text,
+        #mindful .info-text,
+        #reflect .info-text {
+          margin-right: 0;
+        }
+        #impact .info-image,
+        #simple .info-image,
+        #digital .info-image,
+        #mindful .info-image #reflect .info-image {
+          margin-bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="logo-container">
+        <img src="logo-2.png" alt="Logo" class="logo" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header">
+      <div class="header-image">
+        <span class="header-title">Screen Time & Digital Wellness</span>
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section" id="infor">
+      <div class="info-text">
+        <h2>Screen Time and Digital Awareness</h2>
+        <p>
+          Screens are a huge part of life, but we need to find the right balance
+          between using technology and protecting our well-being. Digital
+          wellness is about using screens consciously so they enhance your life
+          rather than distract from it.
+        </p>
+        <ol>
+          <li><a href="#impact">The Impact of Too Much Screen Time</a></li>
+          <li><a href="#simple">Simple Strategies to Set Boundaries</a></li>
+          <li>
+            <a href="#digital">Embracing the Digital Detox</a>
+          </li>
+          <li><a href="#mindful">Cultivating Mindful Screen Time</a></li>
+          <li><a href="#reflect">Reflect on Your Habits</a></li>
+          <li><a href="learn.html#physical">Back to Info</a></li>
+        </ol>
+      </div>
+      <div class="info-image">
+        <img
+          src="infoimg/screen_infor.jpg"
+          alt="Emotional Intelligence & Self-Awareness"
+        />
+      </div>
+    </section>
+    <br /><br />
+
+    <section id="impact" class="info-section">
+      <div class="info-image">
+        <img
+          src="infoimg/screen_1.jpg"
+          alt="The Impact of Too Much Screen Time"
+        />
+      </div>
+      <div class="info-text">
+        <h3>The Impact of Too Much Screen Time</h3>
+        <p>
+          Excessive screen use is directly linked to negative effects on your
+          health:
+        </p>
+        <ul>
+          <li>
+            <strong>Sleep Problems: </strong>Blue light from screens interferes
+            with the production of melatonin, the sleep hormone
+          </li>
+          <li>
+            <strong>Mental Health: </strong>Too much time online can contribute
+            to anxiety, depression, and higher stress levels
+          </li>
+          <li>
+            <strong>Understanding Emotions: </strong>Interpreting the wide
+            variety of meanings behind an emotion. For example, understanding if
+            someone is angry because of you or because of a bad day they had
+            elsewhere
+          </li>
+          <li>
+            <strong>Physical Strain: </strong>Prolonged use can lead to eye
+            strain and reduced physical activity
+          </li>
+        </ul>
+      </div>
+    </section>
+    <br />
+
+    <section id="simple" class="info-section">
+      <div class="info-text">
+        <h3>Simple Strategies to Set Boundaries</h3>
+        <p>
+          It’s not about avoiding screens entirely; it’s about control. Here’s
+          how you can take charge:
+        </p>
+        <ol>
+          <li>
+            <strong>Create Tech-Free Zones: </strong>Designate areas like the
+            dining table or bedroom as spaces where screens are not allowed.
+            This encourages face-to-face interaction and real breaks
+          </li>
+          <li>
+            <strong>Unplug Before Bed: </strong>Set a rule to put away all
+            electronic devices at least one hour before sleeping to promote
+            better sleep quality
+          </li>
+          <li>
+            <strong>Create a Schedule: </strong>Set specific times for both work
+            and leisure screen use. A structured schedule helps you maintain
+            control over your digital activities
+          </li>
+          <li>
+            <strong>Mindful Breaks: </strong>When using screens for long
+            periods, build in short breaks to stretch, move around, or practice
+            mindfulness to rest your eyes and mind
+          </li>
+        </ol>
+      </div>
+      <div class="info-image">
+        <img
+          src="infoimg/screen_2.jpg"
+          alt="Simple Strategies to Set Boundaries"
+        />
+      </div>
+    </section>
+    <br />
+
+    <section id="digital" class="info-section">
+      <div class="info-image">
+        <img src="infoimg/screen_3.jpg" alt="Embracing the Digital Detox" />
+      </div>
+      <div class="info-text">
+        <h3>Embracing the Digital Detox</h3>
+        <p>
+          A digital detox means intentionally disconnecting from screens to
+          recharge your mind
+        </p>
+        <ul>
+          <li>
+            <strong>Scheduled Breaks: </strong>Try designating certain hours or
+            even a full day each week to disconnect completely. This reduces
+            stress and improves mental clarity
+          </li>
+          <li>
+            <strong>Prioritize Real Life: </strong>Use these detox moments to
+            engage in real-world experiences, hobbies, and face-to-face
+            interactions to foster genuine connections
+          </li>
+        </ul>
+      </div>
+    </section>
+    <br />
+    <section id="mindful" class="info-section">
+      <div class="info-text">
+        <h3>Cultivating Mindful Screen Time</h3>
+        <p>Make your time online count by being intentional:</p>
+        <ul>
+          <li>
+            <strong>Purposeful Use: </strong>Clearly define why you are picking
+            up your device (learning, socializing, entertainment) and stick to
+            that goal. Avoid aimless scrolling
+          </li>
+          <li>
+            <strong>Use Wellness Tools: </strong>Explore the Digital Wellbeing
+            features on your phone (most devices have them). These tools allow
+            you to monitor, limit, and automatically set schedules for your
+            screen time (like setting a "sleep time")
+          </li>
+        </ul>
+      </div>
+      <div class="info-image">
+        <img
+          src="infoimg/screen_4.jpg"
+          alt="Make your time online count by being intentional:"
+        />
+      </div>
+    </section>
+    <br />
+    <section id="reflect" class="info-section">
+      <div class="info-image">
+        <img src="infoimg/screen_5.jpg" alt="Reflect on Your Habits" />
+      </div>
+      <div class="info-text">
+        <h3>Reflect on Your Habits</h3>
+        <p>
+          Regularly check in with yourself to see if your digital habits are
+          supporting your health goals:
+        </p>
+        <ul>
+          <li>How do I feel after spending a long time using a screen?</li>
+          <li>
+            Are my digital habits aligning with my overall well-being goals?
+          </li>
+        </ul>
+      </div>
+    </section>
+    <br />
+
+    <!-- Collapsible Quiz Section -->
+    <section
+      id="quiz"
+      class="info-section"
+      style="flex-direction: column; align-items: flex-start"
+    >
+      <h3
+        style="
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        Quick Quiz: Test Your Knowledge
+        <button id="toggleQuiz" class="toggle-btn">Take Quiz ▼</button>
+      </h3>
+
+      <div
+        id="quizContent"
+        style="
+          width: 100%;
+          overflow: hidden;
+          max-height: 0;
+          transition: max-height 0.5s ease-out;
+        "
+      >
+        <form
+          id="screentimeQuiz"
+          style="
+            width: 100%;
+            font-size: 1.2rem;
+            color: #867773;
+            margin-top: 20px;
+          "
+        >
+          <!-- Question 1 -->
+          <div class="quiz-question">
+            <p>
+              <strong>1. Impact of Excessive Screen Time:</strong><br />
+              What specific hormone's production is directly interfered with by
+              the blue light emitted from screens, according to the text?
+            </p>
+            <label
+              ><input type="radio" name="q1" value="A" /> A) Cortisol </label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="B" /> B) Serotonin </label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="C" /> C) Melatonin </label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="D" /> D) Adrenaline
+            </label>
+          </div>
+          <hr style="margin: 20px 0; border: 1px solid #ddd" />
+
+          <!-- Question 2 -->
+          <div class="quiz-question">
+            <p>
+              <strong>2. Strategies to Set Boundaries:</strong><br />
+              Which of the following is specifically suggested in the text as a
+              good "Tech-Free Zone" to encourage face-to-face interaction and
+              real breaks?
+            </p>
+            <label
+              ><input type="radio" name="q2" value="A" />A) The living
+              room</label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="B" /> B) The home office </label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="C" /> C) The dining table </label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="D" /> D) The laundry room
+            </label>
+          </div>
+          <hr style="margin: 20px 0; border: 1px solid #ddd" />
+
+          <!-- Question 3 -->
+          <div class="quiz-question">
+            <p>
+              <strong>3. Cultivating Mindful Screen Time:</strong><br />
+              The text recommends using a phone's "Digital Wellbeing" features
+              for all of the following purposes, EXCEPT:
+            </p>
+            <label
+              ><input type="radio" name="q3" value="A" /> A) Monitoring screen
+              time usage. </label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="B" /> B) Limiting time spent
+              on specific apps. </label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="C" /> C) Automatically
+              setting a "sleep time" schedule. </label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="D" /> D) Completely
+              disconnecting from screens for a full designated day.</label
+            >
+          </div>
+
+          <button type="button" id="submitQuiz" class="submit-btn">
+            Submit Answers
+          </button>
+        </form>
+
+        <div
+          id="quizResult"
+          style="margin-top: 20px; font-weight: bold; font-size: 1.2rem"
+        ></div>
+      </div>
+    </section>
+    <!-- Navigation Buttons -->
+    <div
+      class="nav-buttons"
+      style="
+        width: 1200px;
+        margin: 40px auto;
+        display: flex;
+        justify-content: space-between;
+      "
+    >
+      <a href="emotional.html" class="prev-btn">← Previous</a>
+      <a href="stress.html" class="next-btn">Next →</a>
+    </div>
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section footer-links">
+          <h3>References</h3>
+          <div class="footer-ref-container">
+            <img src="logo-2.png" alt="Logo" class="footer-logo" />
+            <ul>
+              <li>
+                <a
+                  href="https://www.mobileguardian.com/blog/digital-wellbeing-balancing-screen-time-for-a-healthier-life"
+                  target="_blank"
+                  >mobileguardian for Screen Time and Digital Awareness
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-section footer-address">
+          <h2>461 Clementi Rd, Singapore 599491</h2>
+        </div>
+
+        <div class="footer-bottom">
+          <a href="#">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="#">©2025 TinyCoders</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const toggleBtn = document.getElementById("toggleQuiz");
+      const quizContent = document.getElementById("quizContent");
+      const quizForm = document.getElementById("screentimeQuiz");
+      const resultDiv = document.getElementById("quizResult");
+
+      // Create Retake button dynamically
+      const retakeBtn = document.createElement("button");
+      retakeBtn.textContent = "Retake Quiz";
+      retakeBtn.className = "retake-btn";
+      retakeBtn.style.display = "none";
+      quizContent.appendChild(retakeBtn);
+
+      let quizOpen = false;
+
+      toggleBtn.addEventListener("click", () => {
+        quizOpen = !quizOpen;
+        if (quizOpen) {
+          quizContent.style.maxHeight = quizContent.scrollHeight + "px";
+          toggleBtn.textContent = "Hide Quiz ▲";
+        } else {
+          quizContent.style.maxHeight = "0";
+          toggleBtn.textContent = "Take Quiz ▼";
+        }
+      });
+
+      // Handle Submit
+      document
+        .getElementById("submitQuiz")
+        .addEventListener("click", function () {
+          const answers = { q1: "C", q2: "C", q3: "D" };
+          let score = 0;
+          const total = Object.keys(answers).length;
+
+          // Clear previous highlights and messages
+          document.querySelectorAll(".quiz-question").forEach((q) => {
+            q.classList.remove("correct", "incorrect");
+            const oldAnswer = q.querySelector(".correct-answer");
+            if (oldAnswer) oldAnswer.remove();
+          });
+
+          // Check answers
+          for (let key in answers) {
+            const selected = document.querySelector(
+              `input[name="${key}"]:checked`
+            );
+            const questionDiv = selected
+              ? selected.closest(".quiz-question")
+              : document
+                  .querySelector(`[name="${key}"]`)
+                  .closest(".quiz-question");
+
+            if (selected && selected.value === answers[key]) {
+              score++;
+              questionDiv.classList.add("correct");
+            } else {
+              questionDiv.classList.add("incorrect");
+              const correctAnswer = document.createElement("p");
+              correctAnswer.classList.add("correct-answer");
+              correctAnswer.style.color = "#e53935";
+              correctAnswer.style.fontWeight = "bold";
+              correctAnswer.innerText = `Correct answer: ${answers[key]})`;
+              questionDiv.appendChild(correctAnswer);
+            }
+          }
+
+          // Show score + retake button immediately
+          resultDiv.innerText = `You scored ${score} out of ${total}`;
+          retakeBtn.style.display = "inline-block";
+
+          // Recalculate quiz height so results are visible instantly
+          if (quizOpen) {
+            quizContent.style.maxHeight = "none"; // allow full auto height
+          }
+        });
+
+      // Handle Retake
+      retakeBtn.addEventListener("click", () => {
+        quizForm.reset();
+        resultDiv.innerText = "";
+        document.querySelectorAll(".quiz-question").forEach((q) => {
+          q.classList.remove("correct", "incorrect");
+          const oldAnswer = q.querySelector(".correct-answer");
+          if (oldAnswer) oldAnswer.remove();
+        });
+        retakeBtn.style.display = "none";
+        window.scrollTo({ top: quizForm.offsetTop - 100, behavior: "smooth" });
+
+        // Reset height again after retake
+        if (quizOpen) {
+          quizContent.style.maxHeight = quizContent.scrollHeight + "px";
+        }
+      });
+    </script>
+  </body>
+</html>

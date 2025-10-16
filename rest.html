@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rest</title>
+    <style>
+      /* Reset & Base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f5f5;
+      }
+
+      /* Navigation Bar */
+      nav {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .logo-container {
+        padding: 15px 30px;
+      }
+      .logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background-color: #babab0;
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        flex: 1;
+        justify-content: space-around;
+      }
+      .nav-links li {
+        flex: 1;
+      }
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.3rem;
+        font-weight: 500;
+        padding: 35px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+      }
+      .nav-links a:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        transform: scale(1.05);
+      }
+
+      /* Header Section */
+      .header {
+        width: 1200px;
+        margin: 50px auto 0;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .header-image {
+        width: 100%;
+        height: 400px;
+        background-image: url("infoimg/rest_main.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .header-image::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+      }
+      .header-title {
+        position: relative;
+        z-index: 1;
+        font-size: 3rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #ffffff;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Info Section */
+      .info-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: white;
+        padding: 60px;
+        width: 1200px;
+        margin: 40px auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      .info-text {
+        flex: 1;
+        margin-right: 40px;
+      }
+      .info-text h2 {
+        font-size: 3rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #867773;
+        margin-bottom: 20px;
+      }
+      .info-text ol {
+        padding-left: 30px;
+      }
+      .info-text ol li {
+        font-size: 1.5rem;
+        color: #867773;
+        font-family: 'Droid Sans';
+        line-height: 1.8;
+        text-align: justify;
+      }
+      .info-text ol li a {
+        text-decoration: none !important;
+        color: #867773 !important;
+        transition: color 0.3s !important;
+      }
+
+      .info-text ol li a:hover {
+        color: #333 !important;
+      }
+
+      .info-image img {
+        width: 500px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .howTable,
+      .dangerTable {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        margin-bottom: 15px;
+      }
+      .howTable th,
+      .howTable td,
+      .dangerTable th,
+      .dangerTable td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+      }
+      .howTable th,
+      .dangerTable th {
+        background-color: #f4f4f4;
+        font-weight: bold;
+      }
+
+      .howTable tr:nth-child(even),
+      .dangerTable tr:nth-child(even) {
+        background-color: #fafafa;
+      }
+
+      #matter,
+      #function,
+      #how,
+      #stage,
+      #danger,
+      #sleep,
+      #tips {
+        display: flex; /*Horizontal row for children in human */
+        align-items: center;
+        justify-content: space-between;
+        background-color: white;
+        padding: 60px;
+        width: 1200px;
+        margin: 40px auto;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      #matter .info-image,
+      #function .info-image,
+      #how .info-image,
+      #stage .info-image,
+      #danger .info-image,
+      #sleep .info-image,
+      #tips .info-image {
+        flex: 1;
+        margin-right: 40px;
+      }
+      #matter .info-image img,
+      #function .info-image img,
+      #how .info-image img,
+      #stage .info-image img,
+      #danger .info-image img,
+      #sleep .info-image img,
+      #tips .info-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+      #matter .info-text,
+      #function .info-text,
+      #how .info-text,
+      #stage .info-text,
+      #danger .info-text,
+      #sleep .info-text {
+        flex: 2;
+      }
+      #matter h3,
+      #function h3,
+      #how h3,
+      #stage h3,
+      #danger h3,
+      #sleep h3,
+      #tips h3 {
+        font-size: 2.8rem;
+        font-family: "Droid Serif", Georgia, serif;
+        color: #867773;
+        margin-bottom: 30px;
+      }
+      #matter p,
+      #function ul li,
+      #infor p,
+      #function p,
+      #how p,
+      #stage p,
+      #stage ol li,
+      #danger p,
+      #sleep p,
+      #tips ul li,
+      #tips p {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        font-family: 'Droid Sans';
+        color: #867773;
+        margin-bottom: 15px;
+      }
+      #function ul,
+      #tips ul {
+        padding-left: 20px;
+        list-style-type: disc;
+      }
+      #stage ol {
+        list-style-type: decimal;
+        padding-left: 20px;
+      }
+      /* Quiz Section Styling */
+      #quiz {
+        background-color: #ffffff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border-radius: 15px;
+        width: 1200px;
+        margin: 60px auto;
+        padding: 40px 60px;
+      }
+
+      #quiz h3 {
+        font-family: "Droid Serif", Georgia, serif;
+        font-size: 2.2rem;
+        color: #867773;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        border-bottom: 2px solid #d4c9b8;
+        padding-bottom: 10px;
+      }
+
+      /* Toggle Button */
+      .toggle-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 10px 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease,
+          box-shadow 0.2s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .toggle-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+      /* Previous and Next buttons */
+      .prev-btn,
+      .next-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+      .prev-btn:hover,
+      .next-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+
+      /* Quiz Form Area */
+      #quizContent {
+        background-color: #faf9f6;
+        border-radius: 15px;
+        padding: 20px 30px;
+        margin-top: 20px;
+        border: 1px solid #e0d8cc;
+      }
+
+      /* Question text and answer options */
+      .quiz-question p {
+        font-weight: 600;
+        color: #867773;
+        margin-bottom: 10px;
+      }
+
+      .quiz-question label {
+        display: block;
+        margin-bottom: 6px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .quiz-question label:hover {
+        color: #5f514d;
+      }
+
+      /* Correct / Incorrect highlights */
+      .quiz-question.correct {
+        background-color: #f1f8f2;
+        border-left: 6px solid #7cb342;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .quiz-question.incorrect {
+        background-color: #fff1f1;
+        border-left: 6px solid #e53935;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      /* Submit button */
+      .submit-btn {
+        background: #b8afa0;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .submit-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+      /* Retake Button Styling */
+      .retake-btn {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .retake-btn:hover {
+        background: #867773;
+        transform: scale(1.05);
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+        color: white;
+        padding: 60px 40px 40px;
+        margin-top: 80px;
+        border-radius: 40px 40px 0 0;
+      }
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .footer-section h3 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        font-family: "Droid Serif", Georgia, serif;
+      }
+      .footer-ref-container {
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+      }
+      .footer-logo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #babab0;
+        flex-shrink: 0;
+      }
+      .footer-links ul {
+        list-style: none;
+        padding: 0;
+      }
+      .footer-links li {
+        margin: 12px 0;
+        position: relative;
+        padding-left: 25px;
+      }
+      .footer-links li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #ffffff;
+        font-size: 1.3em;
+      }
+      .footer-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: color 0.3s ease;
+      }
+      .footer-links a:hover {
+        color: #333;
+      }
+      .footer-address {
+        text-align: center;
+        margin: 30px 0;
+      }
+      .footer-address h2 {
+        font-size: 1.3rem;
+        font-weight: normal;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        padding-top: 20px;
+        margin-top: 20px;
+      }
+      .footer-bottom a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+      .footer-bottom a:hover {
+        color: #333;
+      }
+
+      /* Responsive */
+      @media (max-width: 1200px) {
+        .header,
+        .info-section {
+          width: 95%;
+        }
+        .info-image img {
+          width: 100%;
+          height: auto;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          flex-direction: column;
+        }
+        .nav-links a {
+          border-left: none;
+          border-top: 1px solid rgba(255, 255, 255, 0.2);
+          padding: 20px;
+        }
+        .header-title {
+          font-size: 2rem;
+        }
+        .info-section {
+          flex-direction: column;
+          padding: 40px 30px;
+        }
+        .info-text {
+          margin-right: 0;
+          margin-bottom: 30px;
+        }
+        .info-text h2 {
+          font-size: 2.2rem;
+        }
+      }
+
+      @media (max-width: 1200px) {
+        #matter,
+        #function,
+        #how,
+        #sleep,
+        #tips,
+        #stage,
+        #danger {
+          width: 95%;
+          flex-wrap: wrap; /* allow wrapping */
+        }
+        #matter .info-image img,
+        #function .info-image img,
+        #how .info-image img,
+        #stage .info-image img,
+        #sleep .info-image img,
+        #tips .info-image img {
+          width: 100%;
+          height: auto;
+        }
+      }
+      @media (max-width: 768px) {
+        #matter,
+        #function,
+        #how,
+        #sleep,
+        #tips,
+        #stage {
+          flex-direction: column; /* stack vertically on small screens */
+          align-items: center;
+        }
+        #matter .info-text,
+        #function .info-text,
+        #how .info-text,
+        #stage .info-text,
+        #danger .info-text,
+        #sleep .info-text,
+        #tips .info-text {
+          margin-right: 0;
+        }
+        #matter .info-image,
+        #function .info-image,
+        #how .info-image,
+        #stage .info-image,
+        #danger .info-image,
+        #sleep .info-image,
+        #tips .info-image {
+          margin-bottom: 20px;
+        }
+
+        /* Toggle Button */
+        .toggle-btn {
+          background: linear-gradient(to right, #d4c9b8, #c9bfae, #b8afa0);
+          color: white;
+          border: none;
+          border-radius: 30px;
+          padding: 10px 25px;
+          font-size: 1rem;
+          font-weight: bold;
+          cursor: pointer;
+          transition: background 0.3s ease, transform 0.2s ease,
+            box-shadow 0.2s ease;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .toggle-btn:hover {
+          background: #867773;
+          transform: scale(1.05);
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Quiz Form Area */
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="logo-container">
+        <img src="logo-2.png" alt="Logo" class="logo" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header">
+      <div class="header-image">
+        <span class="header-title">Rest</span>
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section" id="infor">
+      <div class="info-text">
+        <h2>Sleep and Rest</h2>
+        <ol>
+          <li><a href="#matter">Why Sleep Matters</a></li>
+          <li><a href="#function">Key Functions of Sleep</a></li>
+          <li><a href="#how">How Much Sleep Do You Need?</a></li>
+          <li><a href="#stage">The Stages of Sleep</a></li>
+          <li><a href="#danger">The Danger of Not Sleeping Enough</a></li>
+          <li><a href="#sleep">What is Sleep Debt?</a></li>
+          <li>
+            <a href="#tips">Practical Tips for Better Sleep (Sleep Hygiene)</a>
+          </li>
+          <li><a href="learn.html#physical">Back to Info</a></li>
+        </ol>
+      </div>
+      <div class="info-image">
+        <img src="infoimg/rest_info.jpg" alt="Rest" />
+      </div>
+    </section>
+    <br /><br />
+
+    <section id="matter" class="info-section">
+      <div class="info-image">
+        <img src="infoimg/rest_matter.jpg" alt="Why Sleep Matters" />
+      </div>
+      <div class="info-text">
+        <h3>Why Sleep Matters</h3>
+        <p>
+          We spend about one-third of our lives sleeping, and for good reasons,
+          as sleep is a complex but vital process that allows our brains and
+          bodies to rest, repair, and recharge. Without enough quality sleep, we
+          cannot function at our best.
+        </p>
+      </div>
+    </section>
+    <br />
+
+    <section id="function" class="info-section">
+      <div class="info-text">
+        <h3>Key Functions of Sleep</h3>
+        <p>
+          While we are sleeping, our bodies are doing the following essential
+          tasks:
+        </p>
+        <ul>
+          <li>
+            <strong>Energy Recharge: </strong>Our bodies tires to conserve
+            energy and allow cells to replenish resources used up during the
+            day, preparing us for the next day.
+          </li>
+          <li>
+            <strong>Repair and Recovery:</strong>When we are less active when
+            sleeping, this makes it easier for our body to heal from injuries
+            and to help repair any wear-and-tear from our bodies. This is why we
+            require more rest when we feel sick.
+          </li>
+          <li>
+            <strong>Brain Maintenance:</strong>Our brains work like a librarian,
+            organizing and filing memories and information that we learned while
+            we are awake. And this will make it easier for us to access and use
+            that knowledge later.
+          </li>
+        </ul>
+      </div>
+      <div class="info-image">
+        <img src="infoimg/rest_function.jpg" alt="Key Functions of Sleep" />
+      </div>
+    </section>
+    <br />
+
+    <section id="how" class="info-section">
+      <div class="info-image">
+        <img src="infoimg/rest_how.jpg" alt="How much sleep" />
+      </div>
+      <div class="info-text">
+        <h3>How Much Sleep Do You Need?</h3>
+        <p>
+          The amount of sleep changes depending on your age. But for most
+          people, the following diagram is the recommended range:
+        </p>
+        <table class="howTable">
+          <tr>
+            <th>Age Group</th>
+            <th>Recommended Sleep duration</th>
+          </tr>
+          <tr>
+            <td><strong>School-Aged Children</strong>(6–12)</td>
+            <td>9 to 12 hours</td>
+          </tr>
+          <tr>
+            <td><strong>Teenagers</strong>(13–18)</td>
+            <td>8 to 10 hours</td>
+          </tr>
+          <tr>
+            <td><strong>Adults</strong>(18 and older)</td>
+            <td>7 to 9 hours</td>
+          </tr>
+        </table>
+        <p>
+          <strong>Note:</strong> When u are sick, recovering from an injury, or
+          pregnant, it is recommended that you sleep more than usual.
+        </p>
+      </div>
+    </section>
+    <br />
+
+    <section id="stage" class="info-section">
+      <div class="info-text">
+        <h3>The Stages of Sleep</h3>
+        <p>
+          Our brains go through a predictable cycle when we are sleeping; it’s
+          not just an “off” switch. The stages it goes through include the
+          following:
+        </p>
+        <ol>
+          <li>
+            <strong>Non-REM (NREM) Sleep: </strong>This stage includes light
+            sleep and deep sleep (Stage 3). Deep sleep is important for physical
+            recovery and for you to be able to wake up feeling truly rested.
+          </li>
+          <li>
+            <strong> REM Sleep (Rapid Eye Movement):</strong>This is the stage
+            where most of the dreaming occurs. Brain activity during REM sleep
+            is very similar to when you are awake, and this is vital for memory
+            and learning.
+          </li>
+        </ol>
+      </div>
+      <div class="info-image">
+        <img src="infoimg/rest_stage.jpg" alt="Stages of rest" />
+      </div>
+    </section>
+    <br />
+
+    <section id="danger" class="info-section">
+      <div class="info-image">
+        <img src="infoimg/rest_danger.jpg" alt="Danger" />
+      </div>
+      <div class="info-text">
+        <h3>The Danger of Not Sleeping Enough</h3>
+        <p>
+          A lack of sleep can lead to serious consequences that can be shown
+          both immediately and in the long term
+        </p>
+        <table class="dangerTable">
+          <tr>
+            <th>Short-Term Effects</th>
+            <th>Long-Term Risks (Sleep)</th>
+          </tr>
+          <tr>
+            <td>Slowed reflexes</td>
+            <td>Cardiovascular (Heart) Disease</td>
+          </tr>
+          <tr>
+            <td>Trouble thinking/concentrating</td>
+            <td>Higher risk of Type 2 Diabetes</td>
+          </tr>
+          <tr>
+            <td>Mood swings and irritability</td>
+            <td>Cognitive issues (Dementia)</td>
+          </tr>
+          <tr>
+            <td>Getting sick more often</td>
+            <td>
+              Appearance of Microsleeps (having brief, involuntary moments of
+              sleep)
+            </td>
+          </tr>
+        </table>
+      </div>
+    </section>
+    <br />
+
+    <section id="sleep" class="info-section">
+      <div class="info-text">
+        <h3>What is Sleep Debt?</h3>
+        <p>
+          Sleep Debt is the difference between the sleep you got and the sleep
+          you needed. Chronic sleep debt is when you try to catch up on all the
+          sleep that you missed during the weekends, but it still has negative
+          effects on your metabolism and overall health.
+        </p>
+      </div>
+      <div class="info-image">
+        <img src="infoimg/rest_stage.jpg" alt="Stages of rest" />
+      </div>
+    </section>
+    <br />
+
+    <section id="tips" class="info-section">
+      <div class="info-image">
+        <img src="infoimg/rest_tips.jpg" alt="Stages of rest" />
+      </div>
+      <div class="info-text">
+        <h3>Practical Tips for Better Sleep (Sleep Hygiene)</h3>
+        <p>
+          To take control of your sleep quality, the following are tips on ways
+          to improve your sleep hygiene:
+        </p>
+        <ul>
+          <li>
+            Be Consistent: Try to wake up and go to bed at the same time every
+            day, even on weekends and vacations
+          </li>
+          <li>
+            Create a Routine: Create a relaxing bedtime routine (such as reading
+            or taking a warm bath) to help signal your brain that it is time to
+            sleep
+          </li>
+          <li>
+            Avoid Electronics: Avoid using bright lights or screens of phones,
+            tablets, or TVs too close to bedtime. This light can disrupt your
+            body’s natural sleep-wake cycle.
+          </li>
+          <li>
+            Limit Indulgences: Avoid alcohol, caffeine, and large meals or too
+            much liquid too close to bedtime.
+          </li>
+          <li>
+            Be active: Regular physical activity during the day can help improve
+            your sleep quality at night.
+          </li>
+          <li>
+            Use your Bedroom fully for sleep: Keep your room dark, quiet, and
+            cool to help you fall asleep faster. Use your bed mainly for
+            sleeping and resting, not for working or watching TV.
+          </li>
+        </ul>
+      </div>
+    </section>
+    <br />
+    <!-- Collapsible Quiz Section -->
+    <section
+      id="quiz"
+      class="info-section"
+      style="flex-direction: column; align-items: flex-start"
+    >
+      <h3
+        style="
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        Quick Quiz: Test Your Knowledge
+        <button id="toggleQuiz" class="toggle-btn">Take Quiz ▼</button>
+      </h3>
+
+      <div
+        id="quizContent"
+        style="
+          width: 100%;
+          overflow: hidden;
+          max-height: 0;
+          transition: max-height 0.5s ease-out;
+        "
+      >
+        <form
+          id="sleepQuiz"
+          style="
+            width: 100%;
+            font-size: 1.2rem;
+            color: #867773;
+            margin-top: 20px;
+          "
+        >
+          <!-- Question 1 -->
+          <div class="quiz-question">
+            <p>
+              <strong>1. Key Functions of Sleep:</strong><br />
+              Which of the following is the primary role of the brain during
+              sleep, likened to a librarian's task?
+            </p>
+            <label
+              ><input type="radio" name="q1" value="A" /> A) Initiating the
+              healing process for injuries</label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="B" /> B) Organizing and
+              filing memories and information</label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="C" /> C) Conserving energy
+              for the cells to replenish</label
+            ><br />
+            <label
+              ><input type="radio" name="q1" value="D" /> D) Regulating body
+              temperature and heart rate</label
+            >
+          </div>
+          <hr style="margin: 20px 0; border: 1px solid #ddd" />
+
+          <!-- Question 2 -->
+          <div class="quiz-question">
+            <p>
+              <strong>2. Recommended Sleep Duration:</strong><br />
+              What is the recommended range of sleep duration for an average
+              adult (18 and older)?
+            </p>
+            <label
+              ><input type="radio" name="q2" value="A" /> A) 6 to 8 hours</label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="B" /> B) 7 to 9 hours</label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="C" /> C) 8 to 10
+              hours</label
+            ><br />
+            <label
+              ><input type="radio" name="q2" value="D" /> D) 9 to 12
+              hours</label
+            >
+          </div>
+          <hr style="margin: 20px 0; border: 1px solid #ddd" />
+
+          <!-- Question 3 -->
+          <div class="quiz-question">
+            <p>
+              <strong>3. Stages of Sleep:</strong><br />
+              Which stage of sleep is primarily associated with physical
+              recovery and allows you to wake up feeling truly rested?
+            </p>
+            <label
+              ><input type="radio" name="q3" value="A" /> A) REM Sleep (Rapid
+              Eye Movement)</label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="B" /> B) Deep Sleep (Non-REM
+              Stage 3)</label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="C" /> C) Microsleeps</label
+            ><br />
+            <label
+              ><input type="radio" name="q3" value="D" /> D) Light Sleep
+              (Non-REM Stage 1)</label
+            >
+          </div>
+
+          <button type="button" id="submitQuiz" class="submit-btn">
+            Submit Answers
+          </button>
+        </form>
+
+        <div
+          id="quizResult"
+          style="margin-top: 20px; font-weight: bold; font-size: 1.2rem"
+        ></div>
+      </div>
+    </section>
+    <!-- Navigation Buttons -->
+    <div
+      class="nav-buttons"
+      style="
+        width: 1200px;
+        margin: 40px auto;
+        display: flex;
+        justify-content: space-between;
+      "
+    >
+      <a href="hydration.html" class="prev-btn">← Previous</a>
+      <a href="exercise.html" class="next-btn">Next →</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section footer-links">
+          <h3>References</h3>
+          <div class="footer-ref-container">
+            <img src="logo-2.png" alt="Logo" class="footer-logo" />
+            <ul>
+              <li>
+                <a
+                  href="https://my.clevelandclinic.org/health/body/12148-sleep-basics"
+                  target="_blank"
+                  >Clevelandclinic for sleep and rest</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-section footer-address">
+          <h2>461 Clementi Rd, Singapore 599491</h2>
+        </div>
+
+        <div class="footer-bottom">
+          <a href="#">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="#">©2025 TinyCoders</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const toggleBtn = document.getElementById("toggleQuiz");
+      const quizContent = document.getElementById("quizContent");
+      const quizForm = document.getElementById("sleepQuiz");
+      const resultDiv = document.getElementById("quizResult");
+
+      // Create Retake button dynamically
+      const retakeBtn = document.createElement("button");
+      retakeBtn.textContent = "Retake Quiz";
+      retakeBtn.className = "retake-btn";
+      retakeBtn.style.display = "none";
+      quizContent.appendChild(retakeBtn);
+
+      let quizOpen = false;
+
+      toggleBtn.addEventListener("click", () => {
+        quizOpen = !quizOpen;
+        if (quizOpen) {
+          quizContent.style.maxHeight = quizContent.scrollHeight + "px";
+          toggleBtn.textContent = "Hide Quiz ▲";
+        } else {
+          quizContent.style.maxHeight = "0";
+          toggleBtn.textContent = "Take Quiz ▼";
+        }
+      });
+
+      // Handle Submit
+      document
+        .getElementById("submitQuiz")
+        .addEventListener("click", function () {
+          const answers = { q1: "B", q2: "B", q3: "B" };
+          let score = 0;
+          const total = Object.keys(answers).length;
+
+          // Clear previous highlights and messages
+          document.querySelectorAll(".quiz-question").forEach((q) => {
+            q.classList.remove("correct", "incorrect");
+            const oldAnswer = q.querySelector(".correct-answer");
+            if (oldAnswer) oldAnswer.remove();
+          });
+
+          // Check answers
+          for (let key in answers) {
+            const selected = document.querySelector(
+              `input[name="${key}"]:checked`
+            );
+            const questionDiv = selected
+              ? selected.closest(".quiz-question")
+              : document
+                  .querySelector(`[name="${key}"]`)
+                  .closest(".quiz-question");
+
+            if (selected && selected.value === answers[key]) {
+              score++;
+              questionDiv.classList.add("correct");
+            } else {
+              questionDiv.classList.add("incorrect");
+              const correctAnswer = document.createElement("p");
+              correctAnswer.classList.add("correct-answer");
+              correctAnswer.style.color = "#e53935";
+              correctAnswer.style.fontWeight = "bold";
+              correctAnswer.innerText = `Correct answer: ${answers[key]})`;
+              questionDiv.appendChild(correctAnswer);
+            }
+          }
+
+          // Show score + retake button immediately
+          resultDiv.innerText = `You scored ${score} out of ${total}`;
+          retakeBtn.style.display = "inline-block";
+
+          // 🔧 Fix: Recalculate quiz height so results are visible instantly
+          if (quizOpen) {
+            quizContent.style.maxHeight = "none"; // allow full auto height
+          }
+        });
+
+      // Handle Retake
+      retakeBtn.addEventListener("click", () => {
+        quizForm.reset();
+        resultDiv.innerText = "";
+        document.querySelectorAll(".quiz-question").forEach((q) => {
+          q.classList.remove("correct", "incorrect");
+          const oldAnswer = q.querySelector(".correct-answer");
+          if (oldAnswer) oldAnswer.remove();
+        });
+        retakeBtn.style.display = "none";
+        window.scrollTo({ top: quizForm.offsetTop - 100, behavior: "smooth" });
+
+        // Reset height again after retake
+        if (quizOpen) {
+          quizContent.style.maxHeight = quizContent.scrollHeight + "px";
+        }
+      });
+    </script>
+  </body>
+</html>

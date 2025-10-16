@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health & Fitness Tracker</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style(tracker).css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="logo-container">
+        <img src="logo-2.png" alt="Logo" class="logo" />
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="tracker.html">Tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="container">
+      <header>
+        <h1>Health & Fitness Tracker</h1>
+        <p class="subtitle" id="subtitle">
+          Track your progress and achieve your wellness goals
+        </p>
+      </header>
+      <div class="tracker-container">
+        <form class="tracker-form" id="trackerForm">
+          <!-- Age -->
+          <div class="form-section">
+            <h2 class="section-title">
+              <i class="fas fa-ruler-horizontal"></i>Age
+            </h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="age">age</label>
+                <input
+                  type="number"
+                  id="age"
+                  name="age"
+                  min="3"
+                  max="200"
+                  step="1"
+                  placeholder="Enter your age: "
+                  required
+                />
+              </div>
+            </div>
+          </div>
+          <!-- Gender Section -->
+          <div class="form-section">
+            <h2 class="section-title">
+              <i class="fas fa-venus-mars"></i>Gender
+            </h2>
+
+            <div class="form-group">
+              <label>Select your gender</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input
+                    type="radio"
+                    id="genderMale"
+                    name="gender"
+                    value="male"
+                    checked
+                  />
+                  <div class="radio-bg"></div>
+                  <label for="genderMale" class="radio-label">
+                    <span class="radio-check"></span>
+                    Male
+                  </label>
+                </div>
+                <div class="radio-option">
+                  <input
+                    type="radio"
+                    id="genderFemale"
+                    name="gender"
+                    value="female"
+                  />
+                  <div class="radio-bg"></div>
+                  <label for="genderFemale" class="radio-label">
+                    <span class="radio-check"></span>
+                    Female
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BMI Section -->
+          <div class="form-section">
+            <h2 class="section-title">
+              <i class="fas fa-weight-scale"></i>BMI Calculator
+            </h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="height">Height (cm)</label>
+                <input
+                  type="number"
+                  id="height"
+                  name="height"
+                  step="0.1"
+                  min="10"
+                  max="300"
+                  placeholder="Enter your height in cm:"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="weight">Weight (kg)</label>
+                <input
+                  type="number"
+                  id="weight"
+                  name="weight"
+                  min="10"
+                  max="300"
+                  step="0.1"
+                  placeholder="Enter your weight in kg:"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <button type="button" id="calculateBMI" class="btn-secondary">
+                Calculate BMI
+              </button>
+              <div class="bmi-result" id="bmiResult">
+                Your BMI: <span id="bmiValue">0</span>
+                <div class="bmi-category" id="bmiCategory">-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Waist Circumference -->
+          <div class="form-section">
+            <h2 class="section-title">
+              <i class="fas fa-ruler-horizontal"></i>Waist Circumference
+            </h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="waistCircumference"
+                  >Waist Circumference (inch)</label
+                >
+                <input
+                  type="number"
+                  id="waistCircumference"
+                  name="waistCircumference"
+                  min="1"
+                  max="100"
+                  step="0.1"
+                  placeholder="Enter the size in inches:"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Water Intake -->
+          <div class="form-section">
+            <h2 class="section-title">
+              <i class="fas fa-tint"></i>Daily Water Intake
+            </h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="waterIntake">Daily Water Intake(ml)</label>
+                <input
+                  type="number"
+                  id="waterIntake"
+                  name="waterIntake"
+                  min="0"
+                  max="5000"
+                  step="1"
+                  placeholder="Daily water intake in ml:"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Sleep Duration -->
+          <div class="form-section">
+            <h2 class="section-title">
+              <i class="fas fa-bed"></i>Sleep Quality/Duration
+            </h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sleepDuration">Sleep duration (hours)</label>
+                <input
+                  type="number"
+                  id="sleepDuration"
+                  name="sleepDuration"
+                  min="0"
+                  max="24"
+                  step="0.1"
+                  placeholder="How many hours slept every day (hours)"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Minutes -->
+          <div class="form-section">
+            <h2 class="section-title">
+              <i class="fas fa-running"></i>Activity Minutes
+            </h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="activityMinutes">Daily activity minutes</label>
+                <input
+                  type="number"
+                  id="activityMinutes"
+                  name="activityMinutes"
+                  min="0"
+                  max="1440"
+                  step="1"
+                  placeholder="Minutes of daily physical activity:"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Stress Level -->
+          <div class="form-section">
+            <h2 class="section-title">
+              <i class="fas fa-heart-pulse"></i>Stress Level(1-10)
+            </h2>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="stressLevel">Stress Level(1-10)</label>
+                <input
+                  type="number"
+                  id="stressLevel"
+                  name="stressLevel"
+                  min="1"
+                  max="10"
+                  step="1"
+                  placeholder="Enter your stress level (1-10)"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Screen Time -->
+          <div class="form-section">
+            <h2 class="section-title">
+              <i class="fas fa-desktop"></i>Screen Time
+            </h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="screenTime">Daily Screen time (hours)</label>
+                <input
+                  type="number"
+                  id="screenTime"
+                  name="screenTime"
+                  min="0"
+                  max="24"
+                  step="0.1"
+                  placeholder="Enter your daily screen time in hours"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn">Analyze Now</button>
+        </form>
+
+        <!-- Dashboard - Now Recommendations Panel -->
+        <div class="dashboard">
+          <h2 class="dashboard-title">Health Assessment</h2>
+
+          <div class="progress-container">
+            <div class="progress-title">
+              <span>Overall Health Score</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="recommendations" id="recommendations">
+            <div class="recommendation-card">
+              <div class="recommendation-title">
+                <i class="fas fa-info-circle"></i>
+                <span>Get Started</span>
+              </div>
+              <div class="recommendation-text">
+                Complete the form to receive personalized health recommendations
+                based on your inputs.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("trackerForm");
+        const gender = document.querySelector('input[name="gender"]:checked');
+        const progressFill = document.getElementById("progressFill");
+        const progressPercent = document.getElementById("progressPercent");
+        const recommendations = document.getElementById("recommendations");
+        const calculateBMIButton = document.getElementById("calculateBMI");
+        const bmiResult = document.getElementById("bmiResult");
+        const bmiValue = document.getElementById("bmiValue");
+        const bmiCategory = document.getElementById("bmiCategory");
+
+        let bmi = 0;
+
+        // BMI Calculation
+        calculateBMIButton.addEventListener("click", function () {
+          const height =
+            parseFloat(document.getElementById("height").value) / 100; // Convert cm to m
+          const weight = parseFloat(document.getElementById("weight").value);
+
+          if (height > 0 && weight > 0) {
+            bmi = weight / (height * height);
+            bmiValue.textContent = bmi.toFixed(1);
+
+            // Determine BMI category
+            if (bmi < 18.5) {
+              bmiCategory.textContent = "Underweight";
+              bmiCategory.style.color = "#FF9800";
+            } else if (bmi < 25) {
+              bmiCategory.textContent = "Normal weight";
+              bmiCategory.style.color = "#4CAF50";
+            } else if (bmi < 30) {
+              bmiCategory.textContent = "Overweight";
+              bmiCategory.style.color = "#FF9800";
+            } else {
+              bmiCategory.textContent = "Obese";
+              bmiCategory.style.color = "#F44336";
+            }
+
+            bmiResult.style.display = "block";
+          } else {
+            alert("Please enter valid height and weight values.");
+          }
+        });
+
+        // Form submission
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Calculate health score and generate recommendations
+          const healthScore = calculateHealthScore();
+          updateProgress(healthScore);
+          generateRecommendations(healthScore);
+        });
+
+        // Calculate health score based on form inputs
+        function calculateHealthScore() {
+          let score = 0;
+          let totalFields = 0;
+
+          // Age (ideal: 18-65, but we'll just check if it's within a reasonable range)
+          const age = parseInt(document.getElementById("age").value) || 0;
+          if (age > 0) {
+            totalFields++;
+            // Age itself doesn't determine health, so we'll give a base score
+            if (age >= 18 && age <= 65) {
+              score += 80; // Adult age range
+            } else if (age < 18) {
+              score += 90; // Younger individuals typically have better health
+            } else {
+              score += 70; // Older individuals may have more health considerations
+            }
+          }
+
+          if (gender) {
+            totalFields++;
+            score += 100; // Just for completing the field
+          }
+
+          // BMI (ideal: 18.5-24.9)
+          if (bmi > 0) {
+            totalFields++;
+            if (bmi >= 18.5 && bmi <= 24.9) {
+              score += 100;
+            } else if (bmi < 18.5) {
+              score += Math.max(0, 100 - (18.5 - bmi) * 10);
+            } else {
+              score += Math.max(0, 100 - (bmi - 24.9) * 5);
+            }
+          }
+
+          // Waist circumference (ideal: <35 inches for women, <40 for men)
+          const waist =
+            parseFloat(document.getElementById("waistCircumference").value) ||
+            0;
+          if (waist > 0) {
+            totalFields++;
+            const gender = document.querySelector(
+              'input[name="gender"]:checked'
+            );
+            const idealWaist = gender && gender.value === "female" ? 35 : 40;
+            if (waist < idealWaist) {
+              score += 100;
+            } else {
+              score += Math.max(0, 100 - (waist - idealWaist) * 5);
+            }
+          }
+
+          // Water intake (ideal: 2-3 liters = 2000-3000 ml)
+          const waterIntake =
+            parseFloat(document.getElementById("waterIntake").value) || 0;
+          if (waterIntake > 0) {
+            totalFields++;
+            const gender = document.querySelector(
+              'input[name="gender"]:checked'
+            );
+            const idealWater = gender && gender.value === "male" ? 3700 : 2700;
+
+            if (waterIntake >= idealWater) {
+              score += 100;
+            } else if (waterIntake < idealWater) {
+              score += Math.max(0, (waterIntake / idealWater) * 100);
+            }
+          }
+
+          // Sleep duration (ideal: 7-9 hours)
+          const sleepDuration =
+            parseFloat(document.getElementById("sleepDuration").value) || 0;
+          if (sleepDuration > 0) {
+            totalFields++;
+            let idealMin, idealMax;
+            if (age >= 6 && age <= 12) {
+              idealMin = 9;
+              idealMax = 12;
+            } else if (age >= 13 && age <= 18) {
+              idealMin = 8;
+              idealMax = 10;
+            } else if (age > 18) {
+              idealMin = 7;
+              idealMax = 9;
+            } else {
+              idealMin = 10;
+              idealMax = 13;
+            }
+
+            if (sleepDuration >= idealMin && sleepDuration <= idealMax) {
+              score += 100;
+            } else if (sleepDuration < idealMin) {
+              score += Math.max(0, (sleepDuration / idealMin) * 100);
+            } else {
+              score += Math.max(0, 100 - (sleepDuration - idealMax) * 10);
+            }
+          }
+
+          // Activity minutes (ideal: >30 minutes)
+          const activityMinutes =
+            parseInt(document.getElementById("activityMinutes").value) || 0;
+          if (activityMinutes > 0) {
+            totalFields++;
+            score += Math.min(100, (activityMinutes / 30) * 100);
+          }
+
+          // Stress level (ideal: low, 1-3)
+          const stressLevel =
+            parseInt(document.getElementById("stressLevel").value) || 0;
+          if (stressLevel > 0) {
+            totalFields++;
+            // Lower stress is better, so invert the score
+            score += Math.max(0, 100 - (stressLevel - 1) * 10);
+          }
+
+          // Screen time (ideal: <4 hours)
+          const screenTime =
+            parseFloat(document.getElementById("screenTime").value) || 0;
+          if (screenTime > 0) {
+            totalFields++;
+            if (screenTime <= 4) {
+              score += 100;
+            } else {
+              score += Math.max(0, 100 - (screenTime - 4) * 10);
+            }
+          }
+
+          return totalFields > 0 ? Math.round(score / totalFields) : 0;
+        }
+
+        // Update progress bar
+        function updateProgress(score) {
+          progressFill.style.width = `${score}%`;
+          progressPercent.textContent = `${score}%`;
+
+          // Update color based on score
+          if (score >= 80) {
+            progressFill.style.background =
+              "linear-gradient(90deg, #2ecc71, #27ae60)";
+          } else if (score >= 60) {
+            progressFill.style.background =
+              "linear-gradient(90deg, #f39c12, #e67e22)";
+          } else {
+            progressFill.style.background =
+              "linear-gradient(90deg, #e74c3c, #c0392b)";
+          }
+        }
+
+        // Generate recommendations based on health score
+        function generateRecommendations(score) {
+          let recommendationsHTML = "";
+
+          // Overall health score recommendation
+          if (score >= 80) {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Great Job!</span>
+                            </div>
+                            <div class="recommendation-text">
+                                Your health score is excellent! Keep up the good work with your current habits and routines.
+                                Continue monitoring your health metrics to maintain this level.
+                            </div>
+                        </div>
+                    `;
+          } else if (score >= 60) {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>Good Progress</span>
+                            </div>
+                            <div class="recommendation-text">
+                                You're on the right track! Consider making small improvements in areas where you scored lower.
+                                Focus on one or two areas at a time to gradually improve your overall health.
+                            </div>
+                        </div>
+                    `;
+          } else {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Needs Improvement</span>
+                            </div>
+                            <div class="recommendation-text">
+                                Your health could benefit from some changes. Focus on improving sleep, nutrition, and activity levels.
+                                Consider consulting with a healthcare professional for personalized advice.
+                            </div>
+                        </div>
+                    `;
+          }
+
+          // BMI recommendations
+          if (bmi > 0) {
+            const gender = document.querySelector(
+              'input[name="gender"]:checked'
+            );
+            if (gender && gender.value === "male" && (bmi < 18 || bmi > 24)) {
+              recommendationsHTML += `
+                            <div class="recommendation-card">
+                                <div class="recommendation-title">
+                                    <i class="fas fa-weight-scale"></i>
+                                    <span>Nutrition & Healthy Eating</span>
+                                </div>
+                                <div class="recommendation-text">
+                                    Your BMI is ${bmi.toFixed(
+                                      1
+                                    )}. Learn about balanced nutrition and healthy eating habits.
+                                </div>
+                            </div>
+                        `;
+            } else if (
+              gender &&
+              gender.value === "female" &&
+              (bmi < 25 || bmi > 31)
+            ) {
+              recommendationsHTML += `
+                            <div class="recommendation-card">
+                                <div class="recommendation-title">
+                                    <i class="fas fa-weight-scale"></i>
+                                    <span>Nutrition & Healthy Eating</span>
+                                </div>
+                                <div class="recommendation-text">
+                                    Your BMI is ${bmi.toFixed(
+                                      1
+                                    )}. Learn about balanced nutrition and healthy eating habits.
+                                </div>
+                            </div>
+                        `;
+            }
+          }
+
+          // Waist circumference recommendations
+          const waist =
+            parseFloat(document.getElementById("waistCircumference").value) ||
+            0;
+          const gender = document.querySelector('input[name="gender"]:checked');
+          if (gender && gender.value === "male" && waist > 35) {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-ruler-horizontal"></i>
+                                <span>About waist circumference</span>
+                            </div>
+                            <div class="recommendation-text">
+                                Your Waist Circumference is ${waist}. Learn about it.
+                            </div>
+                        </div>
+                    `;
+          } else if (gender && gender.value === "female" && waist > 40) {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-ruler-horizontal"></i>
+                                <span>About waist circumference</span>
+                            </div>
+                            <div class="recommendation-text">
+                                Your Waist Circumference is ${waist}. Learn about it.
+                            </div>
+                        </div>
+                    `;
+          }
+
+          // Water intake recommendations
+          const waterIntake =
+            parseFloat(document.getElementById("waterIntake").value) || 0;
+          if (
+            gender &&
+            ((gender.value === "male" && waterIntake < 3700) ||
+              (gender.value === "female" && waterIntake < 2700))
+          ) {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-tint"></i>
+                                <span>Water & Hydration</span>
+                            </div>
+                            <div class="recommendation-text">
+                                Your water intake (${waterIntake}ml) is below the recommended ${
+              gender.value === "male" ? "3700" : "2700"
+            }ml per day.
+                            </div>
+                        </div>
+                    `;
+          }
+
+          // Sleep recommendations
+          const sleepDuration =
+            parseFloat(document.getElementById("sleepDuration").value) || 0;
+          const age = parseInt(document.getElementById("age").value) || 0;
+          let sleepIssue = false;
+
+          if (age >= 6 && age <= 12) {
+            if (sleepDuration < 9 || sleepDuration > 12) sleepIssue = true;
+          } else if (age >= 13 && age <= 18) {
+            if (sleepDuration < 8 || sleepDuration > 10) sleepIssue = true;
+          } else if (age > 18) {
+            if (sleepDuration < 7 || sleepDuration > 9) sleepIssue = true;
+          }
+
+          if (sleepIssue) {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-bed"></i>
+                                <span>Sleep & Rest</span>
+                            </div>
+                            <div class="recommendation-text">
+                                You're getting ${sleepDuration} hours of sleep. ${
+              age > 18
+                ? "Adults need 7-9 hours"
+                : age >= 13
+                ? "Teens need 8-10 hours"
+                : "Children need 9-12 hours"
+            } for optimal health.
+                            </div>
+                        </div>
+                    `;
+          }
+
+          // Activity recommendations
+          const activityMinutes =
+            parseInt(document.getElementById("activityMinutes").value) || 0;
+          if (activityMinutes < 30) {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-running"></i>
+                                <span>Physical Activity & Exercise</span>
+                            </div>
+                            <div class="recommendation-text">
+                                You're exercising ${activityMinutes} minutes/day. Try to reach at least 30 minutes daily.
+                            </div>
+                        </div>
+                    `;
+          }
+
+          // Stress recommendations
+          const stressLevel =
+            parseInt(document.getElementById("stressLevel").value) || 0;
+          if (stressLevel >= 7) {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-heart-pulse"></i>
+                                <span>Stress Management</span>
+                            </div>
+                            <div class="recommendation-text">
+                                Your stress level is ${stressLevel}/10. Learn techniques to manage and reduce stress.
+                            </div>
+                        </div>
+                    `;
+          }
+
+          // Screen time recommendations
+          const screenTime =
+            parseFloat(document.getElementById("screenTime").value) || 0;
+          if (screenTime > 4) {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-desktop"></i>
+                                <span>Digital Wellness</span>
+                            </div>
+                            <div class="recommendation-text">
+                                You're using screens ${screenTime} hours/day. Excessive screen time can affect your wellbeing.
+                            </div>
+                        </div>
+                    `;
+          }
+
+          // If no recommendations, show positive message
+          if (recommendationsHTML === "") {
+            recommendationsHTML += `
+                        <div class="recommendation-card">
+                            <div class="recommendation-title">
+                                <i class="fas fa-check-circle"></i>
+                                <span>You're doing great!</span>
+                            </div>
+                            <div class="recommendation-text">
+                                Your metrics look good! Explore all our topics to learn even more.
+                            </div>
+                        </div>
+                    `;
+          }
+
+          recommendations.innerHTML = recommendationsHTML;
+          const target = document.getElementById("subtitle");
+          target.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    </script>
+  </body>
+</html>
